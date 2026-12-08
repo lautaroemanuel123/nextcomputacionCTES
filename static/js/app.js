@@ -1,879 +1,843 @@
 
-/* =========================================================
-   NEXTCOMPUTACIÓN — CATÁLOGO GENERAL
-   Archivo: static/js/app.js
-   Imágenes remotas: Wikimedia Commons
-   No requiere descargar fotografías.
-========================================================= */
-
 "use strict";
 
-/* ================= CONFIGURACIÓN ================= */
+/* =========================================================
+   NEXTCOMPUTACIÓN — CATÁLOGO
+   Archivo: static/js/app.js
+   ========================================================= */
 
-const WHATSAPP_NUMBER = ""; // Ejemplo: 5493794000000
+const WHATSAPP_NUMBER = ""; // Ejemplo: 549XXXXXXXXXX
 
 const CATEGORIAS = [
-    "Todas",
-    "Procesadores",
-    "Placas de video",
-    "Motherboards",
-    "Memorias RAM",
-    "Almacenamiento",
-    "Fuentes",
-    "Gabinetes",
-    "Refrigeración",
-    "Monitores",
-    "Teclados",
-    "Mouse",
-    "Auriculares"
+  "Todas",
+  "Procesadores",
+  "Placas de video",
+  "Motherboards",
+  "Memorias RAM",
+  "Almacenamiento",
+  "Fuentes",
+  "Gabinetes",
+  "Refrigeración",
+  "Monitores",
+  "Teclados",
+  "Mouse",
+  "Auriculares"
 ];
 
-/* ================= CATÁLOGO ================= */
+const PRODUCTOS = [];
 
-const PRODUCTOS = [
-
-    // INTEL CORE
-    ...[
-        "Intel Core i3-2100", "Intel Core i3-3220",
-        "Intel Core i3-4130", "Intel Core i3-6100",
-        "Intel Core i3-7100", "Intel Core i3-8100",
-        "Intel Core i3-9100F", "Intel Core i3-10100F",
-        "Intel Core i3-12100F", "Intel Core i3-13100F",
-        "Intel Core i3-14100F",
-
-        "Intel Core i5-2400", "Intel Core i5-3470",
-        "Intel Core i5-4460", "Intel Core i5-6500",
-        "Intel Core i5-7400", "Intel Core i5-8400",
-        "Intel Core i5-9400F", "Intel Core i5-10400F",
-        "Intel Core i5-11400F", "Intel Core i5-12400F",
-        "Intel Core i5-13400F", "Intel Core i5-14400F",
-
-        "Intel Core i7-2600", "Intel Core i7-3770",
-        "Intel Core i7-4770", "Intel Core i7-6700",
-        "Intel Core i7-7700", "Intel Core i7-8700",
-        "Intel Core i7-9700K", "Intel Core i7-10700K",
-        "Intel Core i7-11700K", "Intel Core i7-12700K",
-        "Intel Core i7-13700K", "Intel Core i7-14700K",
-
-        "Intel Core i9-9900K", "Intel Core i9-10900K",
-        "Intel Core i9-11900K", "Intel Core i9-12900K",
-        "Intel Core i9-13900K", "Intel Core i9-14900K",
-
-        "Intel Core Ultra 5 125H", "Intel Core Ultra 5 245K",
-        "Intel Core Ultra 7 155H", "Intel Core Ultra 7 265K",
-        "Intel Core Ultra 9 185H", "Intel Core Ultra 9 285K"
-    ].map(nombre => crearProducto(nombre, "Intel", "Procesadores")),
-
-    // INTEL XEON
-    ...[
-        "Intel Xeon E3-1230 V2",
-        "Intel Xeon E3-1240 V3",
-        "Intel Xeon E3-1230 V5",
-        "Intel Xeon E3-1240 V6",
-        "Intel Xeon E5-2620 V2",
-        "Intel Xeon E5-2670 V2",
-        "Intel Xeon E5-2680 V3",
-        "Intel Xeon E5-2690 V4",
-        "Intel Xeon E-2136",
-        "Intel Xeon E-2288G",
-        "Intel Xeon Silver 4210",
-        "Intel Xeon Silver 4314",
-        "Intel Xeon Gold 5218",
-        "Intel Xeon Gold 6338",
-        "Intel Xeon Platinum 8280",
-        "Intel Xeon Platinum 8480+"
-    ].map(nombre => crearProducto(nombre, "Intel", "Procesadores")),
-
-    // AMD RYZEN
-    ...[
-        "AMD Ryzen 3 1200", "AMD Ryzen 3 2200G",
-        "AMD Ryzen 3 3100", "AMD Ryzen 3 3200G",
-        "AMD Ryzen 3 4100", "AMD Ryzen 3 5300G",
-        "AMD Ryzen 3 8300G",
-
-        "AMD Ryzen 5 1600", "AMD Ryzen 5 2600",
-        "AMD Ryzen 5 3600", "AMD Ryzen 5 4500",
-        "AMD Ryzen 5 5500", "AMD Ryzen 5 5600",
-        "AMD Ryzen 5 5600G", "AMD Ryzen 5 5600X",
-        "AMD Ryzen 5 7500F", "AMD Ryzen 5 7600",
-        "AMD Ryzen 5 7600X", "AMD Ryzen 5 8400F",
-        "AMD Ryzen 5 8600G", "AMD Ryzen 5 9600X",
-
-        "AMD Ryzen 7 1700", "AMD Ryzen 7 2700X",
-        "AMD Ryzen 7 3700X", "AMD Ryzen 7 5700X",
-        "AMD Ryzen 7 5700G", "AMD Ryzen 7 5800X",
-        "AMD Ryzen 7 5800X3D", "AMD Ryzen 7 7700",
-        "AMD Ryzen 7 7800X3D", "AMD Ryzen 7 8700G",
-        "AMD Ryzen 7 9700X", "AMD Ryzen 7 9800X3D",
-
-        "AMD Ryzen 9 3900X", "AMD Ryzen 9 3950X",
-        "AMD Ryzen 9 5900X", "AMD Ryzen 9 5950X",
-        "AMD Ryzen 9 7900", "AMD Ryzen 9 7900X",
-        "AMD Ryzen 9 7950X", "AMD Ryzen 9 7950X3D",
-        "AMD Ryzen 9 9900X", "AMD Ryzen 9 9950X"
-    ].map(nombre => crearProducto(nombre, "AMD", "Procesadores")),
-
-    // AMD PROFESIONALES
-    ...[
-        "AMD Ryzen Threadripper 1950X",
-        "AMD Ryzen Threadripper 2990WX",
-        "AMD Ryzen Threadripper 3960X",
-        "AMD Ryzen Threadripper 3970X",
-        "AMD Ryzen Threadripper 3990X",
-        "AMD Ryzen Threadripper 7970X",
-        "AMD Ryzen Threadripper 7980X",
-        "AMD EPYC 7302",
-        "AMD EPYC 7742",
-        "AMD EPYC 7763",
-        "AMD EPYC 9654",
-        "AMD Athlon 3000G",
-        "AMD Athlon 200GE",
-        "AMD FX-6300",
-        "AMD FX-8350"
-    ].map(nombre => crearProducto(nombre, "AMD", "Procesadores")),
-
-    // NVIDIA GEFORCE
-    ...[
-        "NVIDIA GeForce GTX 750 Ti",
-        "NVIDIA GeForce GTX 950",
-        "NVIDIA GeForce GTX 960",
-        "NVIDIA GeForce GTX 970",
-        "NVIDIA GeForce GTX 980",
-        "NVIDIA GeForce GTX 1050",
-        "NVIDIA GeForce GTX 1050 Ti",
-        "NVIDIA GeForce GTX 1060",
-        "NVIDIA GeForce GTX 1070",
-        "NVIDIA GeForce GTX 1080",
-        "NVIDIA GeForce GTX 1650",
-        "NVIDIA GeForce GTX 1660",
-        "NVIDIA GeForce GTX 1660 Super",
-
-        "NVIDIA GeForce RTX 2060",
-        "NVIDIA GeForce RTX 2070",
-        "NVIDIA GeForce RTX 2080",
-        "NVIDIA GeForce RTX 3050",
-        "NVIDIA GeForce RTX 3060",
-        "NVIDIA GeForce RTX 3060 Ti",
-        "NVIDIA GeForce RTX 3070",
-        "NVIDIA GeForce RTX 3080",
-        "NVIDIA GeForce RTX 3090",
-        "NVIDIA GeForce RTX 4060",
-        "NVIDIA GeForce RTX 4060 Ti",
-        "NVIDIA GeForce RTX 4070",
-        "NVIDIA GeForce RTX 4070 Super",
-        "NVIDIA GeForce RTX 4070 Ti Super",
-        "NVIDIA GeForce RTX 4080",
-        "NVIDIA GeForce RTX 4080 Super",
-        "NVIDIA GeForce RTX 4090",
-        "NVIDIA GeForce RTX 5050",
-        "NVIDIA GeForce RTX 5060",
-        "NVIDIA GeForce RTX 5060 Ti",
-        "NVIDIA GeForce RTX 5070",
-        "NVIDIA GeForce RTX 5070 Ti",
-        "NVIDIA GeForce RTX 5080",
-        "NVIDIA GeForce RTX 5090"
-    ].map(nombre => crearProducto(nombre, "NVIDIA", "Placas de video")),
-
-    // NVIDIA PROFESIONAL
-    ...[
-        "NVIDIA Quadro P400",
-        "NVIDIA Quadro P1000",
-        "NVIDIA Quadro P2000",
-        "NVIDIA Quadro P4000",
-        "NVIDIA Quadro RTX 4000",
-        "NVIDIA Quadro RTX 5000",
-        "NVIDIA RTX A2000",
-        "NVIDIA RTX A4000",
-        "NVIDIA RTX A5000",
-        "NVIDIA RTX A6000",
-        "NVIDIA RTX 6000 Ada"
-    ].map(nombre => crearProducto(nombre, "NVIDIA", "Placas de video")),
-
-    // AMD RADEON
-    ...[
-        "AMD Radeon HD 5450",
-        "AMD Radeon HD 7770",
-        "AMD Radeon R7 250",
-        "AMD Radeon R7 260X",
-        "AMD Radeon R9 270X",
-        "AMD Radeon R9 280X",
-        "AMD Radeon R9 390",
-        "AMD Radeon RX 460",
-        "AMD Radeon RX 470",
-        "AMD Radeon RX 480",
-        "AMD Radeon RX 550",
-        "AMD Radeon RX 560",
-        "AMD Radeon RX 570",
-        "AMD Radeon RX 580",
-        "AMD Radeon RX 590",
-        "AMD Radeon RX 5500 XT",
-        "AMD Radeon RX 5600 XT",
-        "AMD Radeon RX 5700 XT",
-        "AMD Radeon RX 6400",
-        "AMD Radeon RX 6500 XT",
-        "AMD Radeon RX 6600",
-        "AMD Radeon RX 6600 XT",
-        "AMD Radeon RX 6650 XT",
-        "AMD Radeon RX 6700 XT",
-        "AMD Radeon RX 6750 XT",
-        "AMD Radeon RX 6800",
-        "AMD Radeon RX 6800 XT",
-        "AMD Radeon RX 6900 XT",
-        "AMD Radeon RX 7600",
-        "AMD Radeon RX 7600 XT",
-        "AMD Radeon RX 7700 XT",
-        "AMD Radeon RX 7800 XT",
-        "AMD Radeon RX 7900 GRE",
-        "AMD Radeon RX 7900 XT",
-        "AMD Radeon RX 7900 XTX",
-        "AMD Radeon RX 9060 XT",
-        "AMD Radeon RX 9070",
-        "AMD Radeon RX 9070 XT"
-    ].map(nombre => crearProducto(nombre, "AMD", "Placas de video")),
-
-    // MOTHERBOARDS
-    ...[
-        "ASUS ROG Maximus Z790 Hero",
-        "ASUS TUF Gaming B650-PLUS",
-        "ASUS PRIME B550M-A",
-        "MSI MAG B550 Tomahawk",
-        "MSI PRO B650M-A WiFi",
-        "MSI MAG Z790 Tomahawk",
-        "Gigabyte B450M DS3H",
-        "Gigabyte B550 AORUS Elite",
-        "Gigabyte B650 AORUS Elite AX",
-        "Gigabyte Z790 AORUS Elite",
-        "ASRock B450M Pro4",
-        "ASRock B550 Steel Legend",
-        "ASRock X670E Steel Legend",
-        "ASUS PRIME H610M-E",
-        "MSI PRO H610M-G",
-        "Gigabyte H510M H",
-        "ASUS PRIME H510M-K",
-        "ASUS PRIME H410M-E",
-        "Gigabyte H310M H",
-        "MSI B760 Gaming Plus WiFi"
-    ].map(nombre => crearProducto(nombre, marcaDe(nombre), "Motherboards")),
-
-    // MEMORIAS RAM
-    ...[
-        "Kingston Fury Beast DDR3 8GB",
-        "Kingston Fury Beast DDR4 8GB",
-        "Kingston Fury Beast DDR4 16GB",
-        "Kingston Fury Beast DDR4 32GB",
-        "Kingston Fury Beast DDR5 16GB",
-        "Kingston Fury Beast DDR5 32GB",
-        "Corsair Vengeance LPX DDR4 16GB",
-        "Corsair Vengeance RGB DDR5 32GB",
-        "Corsair Dominator Platinum DDR5 32GB",
-        "Crucial DDR4 8GB",
-        "Crucial DDR4 16GB",
-        "Crucial DDR5 16GB",
-        "G.Skill Trident Z RGB DDR4 16GB",
-        "G.Skill Trident Z5 DDR5 32GB",
-        "ADATA XPG Spectrix D50 DDR4 16GB",
-        "TeamGroup T-Force Delta RGB DDR5 32GB"
-    ].map(nombre => crearProducto(nombre, marcaDe(nombre), "Memorias RAM")),
-
-    // ALMACENAMIENTO
-    ...[
-        "Kingston A400 240GB SSD",
-        "Kingston NV2 500GB NVMe",
-        "Kingston NV2 1TB NVMe",
-        "Kingston KC3000 1TB NVMe",
-        "Samsung 870 EVO 500GB SSD",
-        "Samsung 980 1TB NVMe",
-        "Samsung 990 PRO 2TB NVMe",
-        "WD Blue SN580 1TB NVMe",
-        "WD Black SN850X 2TB NVMe",
-        "Crucial MX500 1TB SSD",
-        "Crucial P3 Plus 1TB NVMe",
-        "Seagate Barracuda 1TB HDD",
-        "Seagate Barracuda 2TB HDD",
-        "Western Digital Blue 1TB HDD",
-        "Western Digital Purple 2TB HDD"
-    ].map(nombre => crearProducto(nombre, marcaDe(nombre), "Almacenamiento")),
-
-    // FUENTES
-    ...[
-        "Corsair CV550 550W",
-        "Corsair CX650 650W",
-        "Corsair RM750e 750W",
-        "Corsair RM850x 850W",
-        "EVGA 500 W1 500W",
-        "EVGA 600 BR 600W",
-        "Cooler Master MWE 550 Bronze",
-        "Cooler Master MWE 650 Gold",
-        "XPG Pylon 650W",
-        "XPG Core Reactor 750W",
-        "Seasonic Focus GX-750",
-        "Thermaltake Smart 600W",
-        "Gigabyte UD750GM 750W"
-    ].map(nombre => crearProducto(nombre, marcaDe(nombre), "Fuentes")),
-
-    // GABINETES
-    ...[
-        "Corsair 4000D Airflow",
-        "Corsair 5000D Airflow",
-        "NZXT H5 Flow",
-        "NZXT H7 Flow",
-        "Cooler Master MasterBox Q300L",
-        "Cooler Master TD500 Mesh",
-        "DeepCool CC560",
-        "DeepCool CH560",
-        "Lian Li Lancool 216",
-        "Thermaltake Versa H18",
-        "Thermaltake View 270",
-        "Antec NX410",
-        "XPG Valor Air"
-    ].map(nombre => crearProducto(nombre, marcaDe(nombre), "Gabinetes")),
-
-    // REFRIGERACIÓN
-    ...[
-        "Cooler Master Hyper 212",
-        "DeepCool AK400",
-        "DeepCool AK620",
-        "Noctua NH-D15",
-        "be quiet! Dark Rock Pro 5",
-        "Thermalright Peerless Assassin 120",
-        "Corsair iCUE H100i",
-        "Corsair iCUE H150i",
-        "NZXT Kraken 240",
-        "NZXT Kraken 360",
-        "Arctic Liquid Freezer III 360",
-        "DeepCool LS720"
-    ].map(nombre => crearProducto(nombre, marcaDe(nombre), "Refrigeración")),
-
-    // MONITORES
-    ...[
-        "Samsung Odyssey G3 24 pulgadas",
-        "Samsung Odyssey G5 27 pulgadas",
-        "LG UltraGear 24GN600",
-        "LG UltraGear 27GP850",
-        "ASUS TUF Gaming VG249Q1A",
-        "ASUS TUF Gaming VG27AQ",
-        "AOC 24G2",
-        "AOC C24G2",
-        "Gigabyte G24F",
-        "Gigabyte M27Q",
-        "MSI G244F",
-        "MSI MAG 274QRF"
-    ].map(nombre => crearProducto(nombre, marcaDe(nombre), "Monitores")),
-
-    // TECLADOS
-    ...[
-        "Logitech G213 Prodigy",
-        "Logitech G413",
-        "Logitech G512",
-        "HyperX Alloy Origins",
-        "HyperX Alloy Core RGB",
-        "Redragon Kumara K552",
-        "Redragon K617 Fizz",
-        "Corsair K55 RGB",
-        "Corsair K70 RGB"
-    ].map(nombre => crearProducto(nombre, marcaDe(nombre), "Teclados")),
-
-    // MOUSE
-    ...[
-        "Logitech G203 Lightsync",
-        "Logitech G502 Hero",
-        "Logitech G Pro X Superlight",
-        "Razer DeathAdder Essential",
-        "Razer Viper Mini",
-        "Razer Basilisk V3",
-        "HyperX Pulsefire Haste",
-        "Redragon Cobra M711",
-        "Corsair Harpoon RGB"
-    ].map(nombre => crearProducto(nombre, marcaDe(nombre), "Mouse")),
-
-    // AURICULARES
-    ...[
-        "HyperX Cloud II",
-        "HyperX Cloud Alpha",
-        "Logitech G432",
-        "Logitech G733",
-        "Razer BlackShark V2",
-        "Razer Kraken X",
-        "Corsair HS55",
-        "Corsair HS80 RGB",
-        "Redragon Zeus X",
-        "SteelSeries Arctis Nova 7"
-    ].map(nombre => crearProducto(nombre, marcaDe(nombre), "Auriculares"))
-];
-
-/* ================= GENERADORES ================= */
-
-function crearProducto(nombre, marca, categoria) {
-    return {
-        id: normalizar(nombre).replace(/[^a-z0-9]+/g, "-"),
-        nombre,
-        marca,
-        categoria
-    };
-}
-
-function marcaDe(nombre) {
-    const marcas = [
-        "Kingston", "Corsair", "Samsung", "Western Digital",
-        "WD", "Seagate", "Crucial", "G.Skill", "ADATA",
-        "TeamGroup", "ASUS", "MSI", "Gigabyte", "ASRock",
-        "EVGA", "Cooler Master", "XPG", "Seasonic",
-        "Thermaltake", "NZXT", "DeepCool", "Lian Li",
-        "Antec", "Noctua", "be quiet!", "Thermalright",
-        "Arctic", "LG", "AOC", "Logitech", "HyperX",
-        "Redragon", "Razer", "SteelSeries"
-    ];
-
-    return marcas.find(marca =>
-        nombre.toLowerCase().startsWith(marca.toLowerCase())
-    ) || "Hardware";
-}
-
-/* ================= UTILIDADES ================= */
-
-function normalizar(texto) {
-    return String(texto || "")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
+function agregarProductos(marca, categoria, modelos, extra = {}) {
+  modelos.forEach((modelo, index) => {
+    PRODUCTOS.push({
+      id: `${marca}-${categoria}-${index}-${modelo}`
         .toLowerCase()
-        .trim();
+        .replace(/[^a-z0-9]+/g, "-"),
+      nombre: modelo,
+      marca,
+      categoria,
+      descripcion: extra.descripcion || `${categoria} ${marca}`,
+      ...extra
+    });
+  });
 }
 
-function escaparHTML(texto) {
-    return String(texto ?? "").replace(/[&<>"']/g, caracter => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[caracter]);
-}
+/* =========================
+   PROCESADORES INTEL
+   ========================= */
 
-function urlBusquedaImagen(producto) {
-    return "https://www.google.com/search?tbm=isch&q=" +
-        encodeURIComponent(producto.nombre);
-}
+agregarProductos("Intel", "Procesadores", [
+  "Core i3-2100", "Core i3-2120", "Core i3-3220", "Core i3-3240",
+  "Core i3-4130", "Core i3-4160", "Core i3-6100", "Core i3-7100",
+  "Core i3-8100", "Core i3-9100F", "Core i3-10100F", "Core i3-10105",
+  "Core i3-12100F", "Core i3-13100F", "Core i3-14100F",
 
-function urlConsulta(producto) {
-    const mensaje = `Hola, quisiera consultar por ${producto.nombre}.`;
+  "Core i5-2400", "Core i5-2500", "Core i5-3470", "Core i5-3570",
+  "Core i5-4460", "Core i5-4590", "Core i5-6400", "Core i5-6500",
+  "Core i5-7400", "Core i5-7500", "Core i5-8400", "Core i5-9400F",
+  "Core i5-10400F", "Core i5-10600K", "Core i5-11400F",
+  "Core i5-11600K", "Core i5-12400F", "Core i5-12600K",
+  "Core i5-13400F", "Core i5-13600K", "Core i5-14400F",
+  "Core i5-14600K",
 
-    if (WHATSAPP_NUMBER) {
-        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
-    }
+  "Core i7-2600", "Core i7-3770", "Core i7-4770", "Core i7-4790",
+  "Core i7-6700", "Core i7-7700", "Core i7-8700", "Core i7-9700K",
+  "Core i7-10700K", "Core i7-11700K", "Core i7-12700K",
+  "Core i7-13700K", "Core i7-14700K",
 
-    return `https://www.google.com/search?q=${encodeURIComponent(producto.nombre)}`;
-}
+  "Core i9-9900K", "Core i9-10900K", "Core i9-11900K",
+  "Core i9-12900K", "Core i9-13900K", "Core i9-14900K",
 
-/* ================= ELEMENTOS HTML ================= */
+  "Core Ultra 5 125H", "Core Ultra 5 225",
+  "Core Ultra 7 155H", "Core Ultra 7 265K",
+  "Core Ultra 9 185H", "Core Ultra 9 285K"
+]);
 
-const elementos = {
-    total: document.getElementById("total"),
-    search: document.getElementById("search"),
-    searchButton: document.getElementById("searchButton"),
-    categories: document.getElementById("categories"),
-    products: document.getElementById("products"),
-    brandFilter: document.getElementById("brandFilter"),
-    sortFilter: document.getElementById("sortFilter"),
-    clearFilters: document.getElementById("clearFilters"),
-    noResults: document.getElementById("noResults"),
-    catalogTitle: document.getElementById("catalogTitle"),
-    catalogDescription: document.getElementById("catalogDescription")
+/* =========================
+   INTEL XEON
+   ========================= */
+
+agregarProductos("Intel", "Procesadores", [
+  "Xeon E3-1220", "Xeon E3-1230", "Xeon E3-1240",
+  "Xeon E3-1270", "Xeon E3-1230 v2", "Xeon E3-1240 v2",
+  "Xeon E3-1270 v2", "Xeon E3-1230 v3", "Xeon E3-1240 v3",
+  "Xeon E3-1270 v3", "Xeon E3-1230 v5", "Xeon E3-1240 v5",
+  "Xeon E3-1270 v5",
+
+  "Xeon E5-1620", "Xeon E5-1650", "Xeon E5-1660",
+  "Xeon E5-2620", "Xeon E5-2630", "Xeon E5-2640",
+  "Xeon E5-2650", "Xeon E5-2660", "Xeon E5-2670",
+  "Xeon E5-2680", "Xeon E5-2690",
+  "Xeon E5-2620 v2", "Xeon E5-2630 v2", "Xeon E5-2640 v2",
+  "Xeon E5-2670 v2", "Xeon E5-2680 v2", "Xeon E5-2690 v2",
+  "Xeon E5-2620 v3", "Xeon E5-2630 v3", "Xeon E5-2640 v3",
+  "Xeon E5-2670 v3", "Xeon E5-2680 v3", "Xeon E5-2690 v3",
+  "Xeon E5-2620 v4", "Xeon E5-2630 v4", "Xeon E5-2640 v4",
+  "Xeon E5-2670 v4", "Xeon E5-2680 v4", "Xeon E5-2690 v4",
+
+  "Xeon Gold 5118", "Xeon Gold 5120", "Xeon Gold 6130",
+  "Xeon Gold 6148", "Xeon Gold 6248", "Xeon Gold 6338",
+  "Xeon Gold 6430", "Xeon Platinum 8176",
+  "Xeon Platinum 8280", "Xeon Platinum 8380",
+  "Xeon Silver 4210", "Xeon Silver 4314",
+  "Xeon Bronze 3204"
+]);
+
+/* =========================
+   PROCESADORES AMD
+   ========================= */
+
+agregarProductos("AMD", "Procesadores", [
+  "Athlon 3000G", "Athlon 200GE", "Athlon 220GE", "Athlon 240GE",
+  "FX-4100", "FX-4300", "FX-6300", "FX-8320", "FX-8350", "FX-9590",
+
+  "Ryzen 3 1200", "Ryzen 3 2200G", "Ryzen 3 3100",
+  "Ryzen 3 3200G", "Ryzen 3 4100", "Ryzen 3 4300G",
+  "Ryzen 3 5300G", "Ryzen 3 8300G",
+
+  "Ryzen 5 1400", "Ryzen 5 1600", "Ryzen 5 2600",
+  "Ryzen 5 3400G", "Ryzen 5 3600", "Ryzen 5 4500",
+  "Ryzen 5 4600G", "Ryzen 5 5500", "Ryzen 5 5600",
+  "Ryzen 5 5600G", "Ryzen 5 5600X", "Ryzen 5 7500F",
+  "Ryzen 5 7600", "Ryzen 5 7600X", "Ryzen 5 8400F",
+  "Ryzen 5 8500G", "Ryzen 5 8600G", "Ryzen 5 9600X",
+
+  "Ryzen 7 1700", "Ryzen 7 2700X", "Ryzen 7 3700X",
+  "Ryzen 7 3800X", "Ryzen 7 5700X", "Ryzen 7 5700G",
+  "Ryzen 7 5800X", "Ryzen 7 5800X3D", "Ryzen 7 7700",
+  "Ryzen 7 7700X", "Ryzen 7 7800X3D", "Ryzen 7 8700G",
+  "Ryzen 7 9700X", "Ryzen 7 9800X3D",
+
+  "Ryzen 9 3900X", "Ryzen 9 3950X", "Ryzen 9 5900X",
+  "Ryzen 9 5950X", "Ryzen 9 7900", "Ryzen 9 7900X",
+  "Ryzen 9 7950X", "Ryzen 9 7950X3D",
+  "Ryzen 9 9900X", "Ryzen 9 9950X",
+
+  "Ryzen Threadripper 1900X", "Ryzen Threadripper 1920X",
+  "Ryzen Threadripper 1950X", "Threadripper 2920X",
+  "Threadripper 2950X", "Threadripper 2970WX",
+  "Threadripper 2990WX", "Threadripper 3960X",
+  "Threadripper 3970X", "Threadripper 3990X",
+  "Threadripper 7960X", "Threadripper 7970X",
+  "Threadripper 7980X",
+
+  "EPYC 7252", "EPYC 7302", "EPYC 7402", "EPYC 7452",
+  "EPYC 7502", "EPYC 7742", "EPYC 7763",
+  "EPYC 7313", "EPYC 7443", "EPYC 7543",
+  "EPYC 9554", "EPYC 9654", "EPYC 9754"
+]);
+
+/* =========================
+   PLACAS DE VIDEO NVIDIA
+   ========================= */
+
+agregarProductos("NVIDIA", "Placas de video", [
+  "GeForce GTX 750 Ti", "GeForce GTX 950", "GeForce GTX 960",
+  "GeForce GTX 970", "GeForce GTX 980", "GeForce GTX 1050",
+  "GeForce GTX 1050 Ti", "GeForce GTX 1060 3GB",
+  "GeForce GTX 1060 6GB", "GeForce GTX 1070",
+  "GeForce GTX 1070 Ti", "GeForce GTX 1080",
+  "GeForce GTX 1080 Ti", "GeForce GTX 1650",
+  "GeForce GTX 1650 Super", "GeForce GTX 1660",
+  "GeForce GTX 1660 Super", "GeForce GTX 1660 Ti",
+
+  "GeForce RTX 2060", "GeForce RTX 2060 Super",
+  "GeForce RTX 2070", "GeForce RTX 2070 Super",
+  "GeForce RTX 2080", "GeForce RTX 2080 Super",
+  "GeForce RTX 2080 Ti", "GeForce RTX 3050",
+  "GeForce RTX 3060", "GeForce RTX 3060 Ti",
+  "GeForce RTX 3070", "GeForce RTX 3070 Ti",
+  "GeForce RTX 3080", "GeForce RTX 3080 Ti",
+  "GeForce RTX 3090", "GeForce RTX 3090 Ti",
+  "GeForce RTX 4060", "GeForce RTX 4060 Ti",
+  "GeForce RTX 4070", "GeForce RTX 4070 Super",
+  "GeForce RTX 4070 Ti", "GeForce RTX 4070 Ti Super",
+  "GeForce RTX 4080", "GeForce RTX 4080 Super",
+  "GeForce RTX 4090",
+  "GeForce RTX 5060", "GeForce RTX 5060 Ti",
+  "GeForce RTX 5070", "GeForce RTX 5070 Ti",
+  "GeForce RTX 5080", "GeForce RTX 5090",
+
+  "NVIDIA Quadro P400", "NVIDIA Quadro P620",
+  "NVIDIA Quadro P1000", "NVIDIA Quadro P2000",
+  "NVIDIA Quadro P4000", "NVIDIA Quadro P5000",
+  "NVIDIA RTX A2000", "NVIDIA RTX A4000",
+  "NVIDIA RTX A5000", "NVIDIA RTX A6000"
+]);
+
+/* =========================
+   PLACAS DE VIDEO AMD
+   ========================= */
+
+agregarProductos("AMD", "Placas de video", [
+  "Radeon HD 5450", "Radeon HD 6450", "Radeon HD 6670",
+  "Radeon HD 7750", "Radeon HD 7770", "Radeon HD 7850",
+  "Radeon HD 7870", "Radeon HD 7950", "Radeon HD 7970",
+
+  "Radeon R7 240", "Radeon R7 250", "Radeon R7 260X",
+  "Radeon R9 270X", "Radeon R9 280X", "Radeon R9 290",
+  "Radeon R9 390", "Radeon R9  Fury X",
+
+  "Radeon RX 460", "Radeon RX 470", "Radeon RX 480",
+  "Radeon RX 550", "Radeon RX 560", "Radeon RX 570",
+  "Radeon RX 580", "Radeon RX 590",
+  "Radeon RX 5500 XT", "Radeon RX 5600 XT",
+  "Radeon RX 5700", "Radeon RX 5700 XT",
+  "Radeon RX 6400", "Radeon RX 6500 XT",
+  "Radeon RX 6600", "Radeon RX 6600 XT",
+  "Radeon RX 6650 XT", "Radeon RX 6700 XT",
+  "Radeon RX 6750 XT", "Radeon RX 6800",
+  "Radeon RX 6800 XT", "Radeon RX 6900 XT",
+  "Radeon RX 7600", "Radeon RX 7600 XT",
+  "Radeon RX 7700 XT", "Radeon RX 7800 XT",
+  "Radeon RX 7900 GRE", "Radeon RX 7900 XT",
+  "Radeon RX 7900 XTX",
+  "Radeon RX 9070", "Radeon RX 9070 XT",
+
+  "Radeon Pro W6600", "Radeon Pro W6800",
+  "Radeon Pro W7500", "Radeon Pro W7800",
+  "Radeon Pro W7900"
+]);
+
+/* =========================
+   MOTHERBOARDS
+   ========================= */
+
+agregarProductos("ASUS", "Motherboards", [
+  "PRIME A520M-K", "PRIME B450M-A II", "PRIME B550M-A",
+  "TUF GAMING B550-PLUS", "ROG STRIX B550-F GAMING",
+  "PRIME A620M-K", "TUF GAMING B650-PLUS",
+  "ROG STRIX B650E-F GAMING",
+  "PRIME B760M-A", "TUF GAMING B760-PLUS",
+  "ROG STRIX Z790-E GAMING", "PRIME Z890-P"
+]);
+
+agregarProductos("MSI", "Motherboards", [
+  "A520M-A PRO", "B450M PRO-VDH MAX", "B550M PRO-VDH",
+  "MAG B550 TOMAHAWK", "PRO A620M-E",
+  "PRO B650M-A WIFI", "MAG B650 TOMAHAWK",
+  "PRO B760M-A WIFI", "MAG Z790 TOMAHAWK",
+  "PRO Z890-P WIFI"
+]);
+
+agregarProductos("Gigabyte", "Motherboards", [
+  "A520M K V2", "B450M DS3H", "B550M DS3H",
+  "B550 AORUS ELITE", "A620M S2H",
+  "B650M DS3H", "B650 AORUS ELITE AX",
+  "B760M DS3H", "Z790 AORUS ELITE",
+  "X870 AORUS ELITE WIFI7"
+]);
+
+agregarProductos("ASRock", "Motherboards", [
+  "A520M-HDV", "B450M-HDV R4.0", "B550M-HDV",
+  "B550 Steel Legend", "A620M-HDV/M.2",
+  "B650M-HDV/M.2", "B650E Steel Legend",
+  "B760M-HDV/M.2", "Z790 Steel Legend"
+]);
+
+/* =========================
+   MEMORIAS RAM
+   ========================= */
+
+agregarProductos("Kingston", "Memorias RAM", [
+  "ValueRAM DDR3 4GB", "ValueRAM DDR3 8GB",
+  "FURY Beast DDR4 8GB", "FURY Beast DDR4 16GB",
+  "FURY Beast DDR4 32GB", "FURY Beast DDR5 8GB",
+  "FURY Beast DDR5 16GB", "FURY Beast DDR5 32GB",
+  "FURY Renegade DDR5 32GB"
+]);
+
+agregarProductos("Corsair", "Memorias RAM", [
+  "Vengeance LPX DDR4 8GB", "Vengeance LPX DDR4 16GB",
+  "Vengeance LPX DDR4 32GB", "Vengeance RGB Pro DDR4 16GB",
+  "Vengeance RGB DDR5 16GB", "Vengeance DDR5 32GB",
+  "Dominator Platinum RGB DDR5 32GB"
+]);
+
+agregarProductos("G.Skill", "Memorias RAM", [
+  "Ripjaws V DDR4 8GB", "Ripjaws V DDR4 16GB",
+  "Trident Z RGB DDR4 16GB", "Trident Z5 DDR5 32GB",
+  "Flare X5 DDR5 32GB"
+]);
+
+/* =========================
+   ALMACENAMIENTO
+   ========================= */
+
+agregarProductos("Kingston", "Almacenamiento", [
+  "A400 120GB SSD", "A400 240GB SSD", "A400 480GB SSD",
+  "NV2 500GB NVMe", "NV2 1TB NVMe",
+  "KC3000 1TB NVMe", "KC3000 2TB NVMe"
+]);
+
+agregarProductos("Samsung", "Almacenamiento", [
+  "870 EVO 500GB SSD", "870 EVO 1TB SSD",
+  "980 500GB NVMe", "980 1TB NVMe",
+  "990 PRO 1TB NVMe", "990 PRO 2TB NVMe"
+]);
+
+agregarProductos("Western Digital", "Almacenamiento", [
+  "WD Blue 1TB HDD", "WD Blue 2TB HDD",
+  "WD Blue SN570 500GB NVMe", "WD Blue SN580 1TB NVMe",
+  "WD Black SN770 1TB NVMe", "WD Black SN850X 2TB NVMe"
+]);
+
+agregarProductos("Seagate", "Almacenamiento", [
+  "Barracuda 1TB HDD", "Barracuda 2TB HDD",
+  "IronWolf 4TB HDD", "FireCuda 530 1TB NVMe"
+]);
+
+/* =========================
+   FUENTES
+   ========================= */
+
+agregarProductos("Corsair", "Fuentes", [
+  "CV450", "CV550", "CX550", "CX650",
+  "RM650e", "RM750e", "RM850e",
+  "RM1000x", "RM1200x"
+]);
+
+agregarProductos("EVGA", "Fuentes", [
+  "500 W1", "600 W1", "600 BR", "650 BQ",
+  "650 GQ", "750 GQ", "750 GT", "850 GQ"
+]);
+
+agregarProductos("Seasonic", "Fuentes", [
+  "S12III 550W", "S12III 650W",
+  "FOCUS GX-650", "FOCUS GX-750",
+  "FOCUS GX-850", "PRIME TX-1000"
+]);
+
+agregarProductos("Cooler Master", "Fuentes", [
+  "MWE 550 Bronze", "MWE 650 Bronze",
+  "MWE 750 Gold", "V850 Gold"
+]);
+
+/* =========================
+   GABINETES
+   ========================= */
+
+agregarProductos("Corsair", "Gabinetes", [
+  "4000D Airflow", "5000D Airflow", "3000D Airflow",
+  "iCUE 4000X RGB", "7000D Airflow"
+]);
+
+agregarProductos("Cooler Master", "Gabinetes", [
+  "MasterBox Q300L", "MasterBox MB311L",
+  "MasterBox TD500 Mesh", "MasterBox 520 Mesh",
+  "HAF 500"
+]);
+
+agregarProductos("NZXT", "Gabinetes", [
+  "H5 Flow", "H6 Flow", "H7 Flow", "H9 Flow"
+]);
+
+agregarProductos("Thermaltake", "Gabinetes", [
+  "S100", "S200 TG", "V250 TG", "View 270",
+  "Core P3"
+]);
+
+/* =========================
+   REFRIGERACIÓN
+   ========================= */
+
+agregarProductos("Cooler Master", "Refrigeración", [
+  "Hyper 212", "Hyper 212 Halo", "Hyper 212 Black Edition",
+  "MasterLiquid ML240L", "MasterLiquid ML360L"
+]);
+
+agregarProductos("DeepCool", "Refrigeración", [
+  "AG400", "AK400", "AK500", "AK620",
+  "LE520", "LS720"
+]);
+
+agregarProductos("Noctua", "Refrigeración", [
+  "NH-U9S", "NH-U12S", "NH-D15", "NH-L9a"
+]);
+
+agregarProductos("Corsair", "Refrigeración", [
+  "iCUE H100i", "iCUE H115i", "iCUE H150i",
+  "iCUE H170i"
+]);
+
+/* =========================
+   MONITORES
+   ========================= */
+
+agregarProductos("Samsung", "Monitores", [
+  "Essential Monitor 24 pulgadas", "Odyssey G3",
+  "Odyssey G5", "Odyssey G7", "Odyssey OLED G8"
+]);
+
+agregarProductos("LG", "Monitores", [
+  "LG 22MP410", "LG 24MP400", "LG 24GN600",
+  "LG 27GN800", "LG UltraGear 27GP850",
+  "LG UltraGear OLED 27GR95QE"
+]);
+
+agregarProductos("ASUS", "Monitores", [
+  "TUF Gaming VG249Q1A", "TUF Gaming VG27AQ",
+  "ROG Swift PG279QM", "ROG Swift OLED PG27AQDM"
+]);
+
+/* =========================
+   PERIFÉRICOS
+   ========================= */
+
+agregarProductos("Logitech", "Teclados", [
+  "K120", "K380", "G213 Prodigy", "G413",
+  "G512", "G Pro X"
+]);
+
+agregarProductos("Redragon", "Teclados", [
+  "K552 Kumara", "K530 Draconic", "K617 Fizz",
+  "K630 Dragonborn", "Kumara Pro"
+]);
+
+agregarProductos("Logitech", "Mouse", [
+  "G203 Lightsync", "G305 Lightspeed",
+  "G502 Hero", "G502 X", "G Pro X Superlight 2"
+]);
+
+agregarProductos("Razer", "Mouse", [
+  "DeathAdder Essential", "DeathAdder V3",
+  "Basilisk V3", "Viper Mini", "Viper V3 Pro"
+]);
+
+agregarProductos("HyperX", "Auriculares", [
+  "Cloud Stinger 2", "Cloud II", "Cloud III",
+  "Cloud Alpha", "Cloud Alpha Wireless"
+]);
+
+agregarProductos("Logitech", "Auriculares", [
+  "G335", "G435 Lightspeed", "G432",
+  "G Pro X", "G733 Lightspeed"
+]);
+
+agregarProductos("Redragon", "Auriculares", [
+  "H120", "H260", "H510 Zeus", "Hylas H260"
+]);
+
+/* =========================
+   UTILIDADES
+   ========================= */
+
+const $ = (selector) => document.querySelector(selector);
+
+const estado = {
+  categoria: "Todas",
+  marca: "Todas",
+  busqueda: "",
+  orden: "nombre"
 };
-
-let categoriaActual = "Todas";
-let busquedaActual = "";
-let marcaActual = "Todas";
-let ordenActual = "nombre";
-
-/* ================= BÚSQUEDA DE IMÁGENES ================= */
 
 const cacheImagenes = new Map();
 
-async function buscarImagenProducto(producto) {
-    if (cacheImagenes.has(producto.id)) {
-        return cacheImagenes.get(producto.id);
-    }
-
-    const consulta = encodeURIComponent(producto.nombre);
-
-    const url =
-        "https://commons.wikimedia.org/w/api.php" +
-        "?action=query&generator=search" +
-        "&gsrsearch=" + consulta +
-        "&gsrnamespace=6&gsrlimit=10" +
-        "&prop=imageinfo&iiprop=url" +
-        "&iiurlwidth=600&format=json&origin=*";
-
-    try {
-        const respuesta = await fetch(url);
-
-        if (!respuesta.ok) {
-            throw new Error("Error al consultar imágenes");
-        }
-
-        const datos = await respuesta.json();
-        const paginas = Object.values(datos.query?.pages || {});
-
-        const palabras = normalizar(producto.nombre)
-            .split(/[\s-]+/)
-            .filter(palabra => palabra.length >= 3);
-
-        const candidatos = paginas.map(pagina => {
-            const titulo = normalizar(pagina.title);
-
-            const coincidencias = palabras.filter(palabra =>
-                titulo.includes(palabra)
-            ).length;
-
-            return {
-                imagen: pagina.imageinfo?.[0]?.thumburl,
-                fuente: pagina.imageinfo?.[0]?.descriptionurl,
-                coincidencias
-            };
-        }).filter(item =>
-            item.imagen &&
-            item.coincidencias >= Math.min(2, palabras.length)
-        );
-
-        candidatos.sort((a, b) =>
-            b.coincidencias - a.coincidencias
-        );
-
-        const resultado = candidatos[0] || null;
-        cacheImagenes.set(producto.id, resultado);
-
-        return resultado;
-
-    } catch (error) {
-        console.warn("No se pudo buscar la imagen:", producto.nombre);
-        return null;
-    }
+function normalizar(texto) {
+  return String(texto || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
 }
 
-/* ================= TARJETAS ================= */
-
-function crearTarjeta(producto) {
-    const detalles = [
-        producto.familia,
-        producto.socket,
-        producto.capacidad,
-        producto.tipo,
-        producto.potencia
-    ].filter(Boolean);
-
-    return `
-        <article class="product" data-product-id="${escaparHTML(producto.id)}">
-
-            <div class="product-image">
-                <img
-                    class="product-photo"
-                    alt="${escaparHTML(producto.nombre)}"
-                    loading="lazy"
-                    hidden
-                >
-
-                <div class="image-missing">
-                    <span>Buscando fotografía...</span>
-                </div>
-            </div>
-
-            <div class="product-info">
-                <span class="product-brand">
-                    ${escaparHTML(producto.marca)}
-                </span>
-
-                <h3>${escaparHTML(producto.nombre)}</h3>
-
-                <p class="product-description">
-                    ${escaparHTML(producto.categoria)}
-                    ${detalles.length ? " · " + detalles.map(escaparHTML).join(" · ") : ""}
-                </p>
-
-                <div class="product-bottom">
-                    <span class="price">Consultar precio</span>
-
-                    <a
-                        class="consult"
-                        href="${urlConsulta(producto)}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Consultar
-                    </a>
-                </div>
-            </div>
-        </article>
-    `;
+function escaparHTML(texto) {
+  return String(texto).replace(/[&<>"']/g, (caracter) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[caracter]);
 }
 
-/* ================= CARGA AUTOMÁTICA DE FOTOS ================= */
-
-function cargarImagenesVisibles() {
-    const tarjetas = document.querySelectorAll(
-        ".product[data-product-id]"
-    );
-
-    if (!("IntersectionObserver" in window)) {
-        tarjetas.forEach(cargarImagenDeTarjeta);
-        return;
-    }
-
-    const observador = new IntersectionObserver((entradas, observer) => {
-        entradas.forEach(entrada => {
-            if (!entrada.isIntersecting) return;
-
-            observer.unobserve(entrada.target);
-            cargarImagenDeTarjeta(entrada.target);
-        });
-    }, {
-        rootMargin: "300px"
-    });
-
-    tarjetas.forEach(tarjeta => observador.observe(tarjeta));
+function urlBusquedaImagen(producto) {
+  const consulta = encodeURIComponent(
+    `${producto.marca} ${producto.nombre} ${producto.categoria}`
+  );
+  return `https://www.google.com/search?tbm=isch&q=${consulta}`;
 }
 
-async function cargarImagenDeTarjeta(tarjeta) {
-    const producto = PRODUCTOS.find(p =>
-        p.id === tarjeta.dataset.productId
-    );
+function urlConsulta(producto) {
+  const mensaje = encodeURIComponent(
+    `Hola, quisiera consultar por ${producto.marca} ${producto.nombre}.`
+  );
 
-    if (!producto) return;
+  if (WHATSAPP_NUMBER.trim()) {
+    return `https://wa.me/${WHATSAPP_NUMBER.trim()}?text=${mensaje}`;
+  }
 
-    const imagen = tarjeta.querySelector(".product-photo");
-    const aviso = tarjeta.querySelector(".image-missing");
-
-    const resultado = await buscarImagenProducto(producto);
-
-    if (!tarjeta.isConnected) return;
-
-    if (!resultado?.imagen) {
-        aviso.innerHTML = `
-            <a href="${urlBusquedaImagen(producto)}"
-               target="_blank"
-               rel="noopener noreferrer">
-                Buscar fotografía
-            </a>
-        `;
-        return;
-    }
-
-    imagen.onload = () => {
-        imagen.hidden = false;
-
-        aviso.innerHTML = `
-            <a href="${escaparHTML(resultado.fuente || urlBusquedaImagen(producto))}"
-               target="_blank"
-               rel="noopener noreferrer">
-                Ver fuente
-            </a>
-        `;
-    };
-
-    imagen.onerror = () => {
-        imagen.hidden = true;
-
-        aviso.innerHTML = `
-            <a href="${urlBusquedaImagen(producto)}"
-               target="_blank"
-               rel="noopener noreferrer">
-                Buscar fotografía
-            </a>
-        `;
-    };
-
-    imagen.src = resultado.imagen;
+  return `https://www.google.com/search?q=${encodeURIComponent(
+    producto.marca + " " + producto.nombre + " precio"
+  )}`;
 }
-
-/* ================= CATEGORÍAS ================= */
-
-function crearCategorias() {
-    if (!elementos.categories) return;
-
-    elementos.categories.innerHTML = CATEGORIAS.map(categoria => {
-        const cantidad = categoria === "Todas"
-            ? PRODUCTOS.length
-            : PRODUCTOS.filter(p => p.categoria === categoria).length;
-
-        return `
-            <button
-                class="category ${categoriaActual === categoria ? "active" : ""}"
-                data-category="${escaparHTML(categoria)}"
-                type="button"
-            >
-                <span>${escaparHTML(categoria)}</span>
-                <span>${cantidad}</span>
-            </button>
-        `;
-    }).join("");
-
-    elementos.categories.querySelectorAll("[data-category]")
-        .forEach(boton => {
-            boton.addEventListener("click", () => {
-                categoriaActual = boton.dataset.category;
-                crearCategorias();
-                renderizarProductos();
-            });
-        });
-}
-
-/* ================= FILTROS ================= */
 
 function obtenerProductosFiltrados() {
-    let resultado = [...PRODUCTOS];
+  let lista = PRODUCTOS.filter((producto) => {
+    const coincideCategoria =
+      estado.categoria === "Todas" ||
+      producto.categoria === estado.categoria;
 
-    if (categoriaActual !== "Todas") {
-        resultado = resultado.filter(producto =>
-            producto.categoria === categoriaActual
-        );
-    }
+    const coincideMarca =
+      estado.marca === "Todas" ||
+      producto.marca === estado.marca;
 
-    if (marcaActual !== "Todas") {
-        resultado = resultado.filter(producto =>
-            producto.marca === marcaActual
-        );
-    }
+    const texto = normalizar(
+      `${producto.nombre} ${producto.marca} ${producto.categoria}`
+    );
 
-    if (busquedaActual) {
-        resultado = resultado.filter(producto => {
-            const contenido = normalizar([
-                producto.nombre,
-                producto.marca,
-                producto.categoria
-            ].join(" "));
+    const coincideBusqueda =
+      !estado.busqueda || texto.includes(normalizar(estado.busqueda));
 
-            return contenido.includes(busquedaActual);
-        });
-    }
+    return coincideCategoria && coincideMarca && coincideBusqueda;
+  });
 
-    if (ordenActual === "nombre") {
-        resultado.sort((a, b) =>
-            a.nombre.localeCompare(b.nombre, "es")
-        );
-    }
+  if (estado.orden === "nombre") {
+    lista.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+  } else if (estado.orden === "marca") {
+    lista.sort((a, b) => a.marca.localeCompare(b.marca, "es"));
+  } else if (estado.orden === "categoria") {
+    lista.sort((a, b) => a.categoria.localeCompare(b.categoria, "es"));
+  }
 
-    if (ordenActual === "marca") {
-        resultado.sort((a, b) =>
-            a.marca.localeCompare(b.marca, "es")
-        );
-    }
-
-    return resultado;
+  return lista;
 }
 
-/* ================= RENDERIZADO ================= */
+/* =========================
+   CATEGORÍAS
+   ========================= */
+
+function renderizarCategorias() {
+  const contenedor = $("#categories");
+  if (!contenedor) return;
+
+  contenedor.innerHTML = CATEGORIAS.map((categoria) => {
+    const cantidad = categoria === "Todas"
+      ? PRODUCTOS.length
+      : PRODUCTOS.filter(p => p.categoria === categoria).length;
+
+    return `
+      <button
+        class="category-button ${estado.categoria === categoria ? "active" : ""}"
+        data-category="${escaparHTML(categoria)}"
+        type="button">
+        <span>${escaparHTML(categoria)}</span>
+        <span class="category-count">${cantidad}</span>
+      </button>
+    `;
+  }).join("");
+
+  contenedor.querySelectorAll("[data-category]").forEach((boton) => {
+    boton.addEventListener("click", () => {
+      estado.categoria = boton.dataset.category;
+      renderizarCategorias();
+      renderizarProductos();
+    });
+  });
+}
+
+/* =========================
+   FILTRO DE MARCAS
+   ========================= */
+
+function renderizarMarcas() {
+  const selector = $("#brandFilter");
+  if (!selector) return;
+
+  const marcas = [...new Set(PRODUCTOS.map(p => p.marca))]
+    .sort((a, b) => a.localeCompare(b, "es"));
+
+  selector.innerHTML = `
+    <option value="Todas">Todas las marcas</option>
+    ${marcas.map(marca =>
+      `<option value="${escaparHTML(marca)}">${escaparHTML(marca)}</option>`
+    ).join("")}
+  `;
+
+  selector.value = estado.marca;
+}
+
+/* =========================
+   IMÁGENES
+   ========================= */
+
+async function buscarImagenProducto(producto) {
+  if (cacheImagenes.has(producto.id)) {
+    return cacheImagenes.get(producto.id);
+  }
+
+  const consulta = `${producto.marca} ${producto.nombre}`;
+  const parametros = new URLSearchParams({
+    action: "query",
+    generator: "search",
+    gsrsearch: `filetype:bitmap ${consulta}`,
+    gsrnamespace: "6",
+    gsrlimit: "8",
+    prop: "imageinfo",
+    iiprop: "url",
+    iiurlwidth: "500",
+    format: "json",
+    origin: "*"
+  });
+
+  try {
+    const respuesta = await fetch(
+      `https://commons.wikimedia.org/w/api.php?${parametros}`
+    );
+
+    if (!respuesta.ok) throw new Error("No se pudo consultar Wikimedia");
+
+    const datos = await respuesta.json();
+    const paginas = Object.values(datos.query?.pages || {});
+
+    const imagen = paginas.find(pagina =>
+      pagina.imageinfo?.[0]?.thumburl &&
+      /\.(jpg|jpeg|png|webp)/i.test(pagina.imageinfo[0].thumburl)
+    );
+
+    const url = imagen?.imageinfo?.[0]?.thumburl || null;
+    cacheImagenes.set(producto.id, url);
+    return url;
+  } catch (error) {
+    cacheImagenes.set(producto.id, null);
+    return null;
+  }
+}
+
+function activarImagenes() {
+  const imagenes = document.querySelectorAll("[data-product-image]");
+
+  if (!("IntersectionObserver" in window)) {
+    imagenes.forEach(cargarImagen);
+    return;
+  }
+
+  const observador = new IntersectionObserver((entradas, observer) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        cargarImagen(entrada.target);
+        observer.unobserve(entrada.target);
+      }
+    });
+  }, { rootMargin: "250px" });
+
+  imagenes.forEach(imagen => observador.observe(imagen));
+}
+
+async function cargarImagen(elemento) {
+  const indice = Number(elemento.dataset.productImage);
+  const producto = PRODUCTOS[indice];
+
+  if (!producto) return;
+
+  const url = await buscarImagenProducto(producto);
+
+  if (url) {
+    elemento.innerHTML = `
+      <img
+        src="${escaparHTML(url)}"
+        alt="${escaparHTML(producto.marca + " " + producto.nombre)}"
+        loading="lazy"
+        onerror="this.parentElement.classList.add('image-missing');this.remove();"
+      >
+    `;
+    elemento.classList.remove("image-missing");
+  } else {
+    elemento.classList.add("image-missing");
+    elemento.innerHTML = `
+      <div class="image-placeholder">
+        <span class="placeholder-brand">${escaparHTML(producto.marca)}</span>
+        <span class="placeholder-name">${escaparHTML(producto.nombre)}</span>
+        <a href="${urlBusquedaImagen(producto)}" target="_blank" rel="noopener">
+          Buscar fotografías
+        </a>
+      </div>
+    `;
+  }
+}
+
+/* =========================
+   TARJETAS
+   ========================= */
+
+function crearTarjeta(producto, indice) {
+  return `
+    <article class="product">
+      <a
+        class="product-image"
+        href="${urlBusquedaImagen(producto)}"
+        target="_blank"
+        rel="noopener"
+        aria-label="Buscar imágenes de ${escaparHTML(producto.nombre)}">
+        <div class="product-photo" data-product-image="${indice}">
+          <div class="image-loading">
+            <span class="loading-dot"></span>
+            <span>Buscando imagen...</span>
+          </div>
+        </div>
+      </a>
+
+      <div class="product-info">
+        <span class="product-brand">${escaparHTML(producto.marca)}</span>
+        <h3>${escaparHTML(producto.nombre)}</h3>
+        <p class="product-description">
+          ${escaparHTML(producto.descripcion)}
+        </p>
+
+        <div class="product-bottom">
+          <span class="product-category">
+            ${escaparHTML(producto.categoria)}
+          </span>
+          <a
+            class="consult"
+            href="${urlConsulta(producto)}"
+            target="_blank"
+            rel="noopener">
+            Consultar
+          </a>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+/* =========================
+   RENDERIZADO DEL CATÁLOGO
+   ========================= */
 
 function renderizarProductos() {
-    if (!elementos.products) return;
+  const contenedor = $("#products");
+  if (!contenedor) return;
 
-    const productos = obtenerProductosFiltrados();
+  const lista = obtenerProductosFiltrados();
+  const contador = $("#total");
+  const sinResultados = $("#noResults");
 
-    elementos.products.innerHTML = productos.length
-        ? productos.map(crearTarjeta).join("")
-        : "";
+  if (contador) contador.textContent = lista.length;
 
-    if (elementos.total) {
-        elementos.total.textContent =
-            `${productos.length} productos`;
-    }
+  if (!lista.length) {
+    contenedor.innerHTML = "";
+    if (sinResultados) sinResultados.hidden = false;
+    return;
+  }
 
-    if (elementos.noResults) {
-        elementos.noResults.hidden = productos.length !== 0;
-    }
+  if (sinResultados) sinResultados.hidden = true;
 
-    if (elementos.catalogTitle) {
-        elementos.catalogTitle.textContent =
-            categoriaActual === "Todas"
-                ? "Catálogo de productos"
-                : categoriaActual;
-    }
+  contenedor.innerHTML = lista.map(producto => {
+    const indice = PRODUCTOS.indexOf(producto);
+    return crearTarjeta(producto, indice);
+  }).join("");
 
-    if (elementos.catalogDescription) {
-        elementos.catalogDescription.textContent =
-            `Explorá ${productos.length} productos disponibles en el catálogo.`;
-    }
+  activarImagenes();
 
-    cargarImagenesVisibles();
+  const titulo = $("#catalogTitle");
+  const descripcion = $("#catalogDescription");
+
+  if (titulo) {
+    titulo.textContent = estado.categoria === "Todas"
+      ? "Nuestro catálogo"
+      : estado.categoria;
+  }
+
+  if (descripcion) {
+    descripcion.textContent =
+      `${lista.length} productos disponibles en esta categoría.`;
+  }
 }
 
-/* ================= FILTRO DE MARCAS ================= */
-
-function prepararFiltroMarcas() {
-    if (!elementos.brandFilter) return;
-
-    const marcas = [...new Set(PRODUCTOS.map(p => p.marca))]
-        .sort((a, b) => a.localeCompare(b, "es"));
-
-    elementos.brandFilter.innerHTML = `
-        <option value="Todas">Todas las marcas</option>
-        ${marcas.map(marca => `
-            <option value="${escaparHTML(marca)}">
-                ${escaparHTML(marca)}
-            </option>
-        `).join("")}
-    `;
-
-    elementos.brandFilter.addEventListener("change", () => {
-        marcaActual = elementos.brandFilter.value;
-        renderizarProductos();
-    });
-}
-
-/* ================= EVENTOS ================= */
-
-function prepararEventos() {
-    if (elementos.search) {
-        elementos.search.addEventListener("input", () => {
-            busquedaActual = normalizar(elementos.search.value);
-            renderizarProductos();
-        });
-    }
-
-    if (elementos.searchButton) {
-        elementos.searchButton.addEventListener("click", () => {
-            busquedaActual = normalizar(elementos.search?.value || "");
-            renderizarProductos();
-        });
-    }
-
-    if (elementos.sortFilter) {
-        elementos.sortFilter.addEventListener("change", () => {
-            ordenActual = elementos.sortFilter.value;
-            renderizarProductos();
-        });
-    }
-
-    if (elementos.clearFilters) {
-        elementos.clearFilters.addEventListener("click", () => {
-            categoriaActual = "Todas";
-            marcaActual = "Todas";
-            busquedaActual = "";
-            ordenActual = "nombre";
-
-            if (elementos.search) elementos.search.value = "";
-            if (elementos.brandFilter) elementos.brandFilter.value = "Todas";
-            if (elementos.sortFilter) elementos.sortFilter.value = "nombre";
-
-            crearCategorias();
-            renderizarProductos();
-        });
-    }
-}
-
-/* ================= INICIO ================= */
+/* =========================
+   EVENTOS
+   ========================= */
 
 function iniciarCatalogo() {
-    crearCategorias();
-    prepararFiltroMarcas();
-    prepararEventos();
-    renderizarProductos();
+  const buscador = $("#search");
+  const botonBuscar = $("#searchButton");
+  const filtroMarca = $("#brandFilter");
+  const orden = $("#sortFilter");
+  const limpiar = $("#clearFilters");
 
-    console.info(
-        `Nextcomputación: ${PRODUCTOS.length} productos cargados.`
-    );
+  if (!$("#products")) {
+    console.warn("No se encontró el contenedor #products.");
+    return;
+  }
+
+  renderizarCategorias();
+  renderizarMarcas();
+  renderizarProductos();
+
+  if (buscador) {
+    buscador.addEventListener("input", () => {
+      estado.busqueda = buscador.value;
+      renderizarProductos();
+    });
+
+    buscador.addEventListener("keydown", (evento) => {
+      if (evento.key === "Enter") {
+        estado.busqueda = buscador.value;
+        renderizarProductos();
+      }
+    });
+  }
+
+  if (botonBuscar) {
+    botonBuscar.addEventListener("click", () => {
+      estado.busqueda = buscador?.value || "";
+      renderizarProductos();
+    });
+  }
+
+  if (filtroMarca) {
+    filtroMarca.addEventListener("change", () => {
+      estado.marca = filtroMarca.value;
+      renderizarProductos();
+    });
+  }
+
+  if (orden) {
+    orden.addEventListener("change", () => {
+      estado.orden = orden.value;
+      renderizarProductos();
+    });
+  }
+
+  if (limpiar) {
+    limpiar.addEventListener("click", () => {
+      estado.categoria = "Todas";
+      estado.marca = "Todas";
+      estado.busqueda = "";
+      estado.orden = "nombre";
+
+      if (buscador) buscador.value = "";
+      if (filtroMarca) filtroMarca.value = "Todas";
+      if (orden) orden.value = "nombre";
+
+      renderizarCategorias();
+      renderizarProductos();
+    });
+  }
 }
 
 if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", iniciarCatalogo);
+  document.addEventListener("DOMContentLoaded", iniciarCatalogo);
 } else {
-    iniciarCatalogo();
+  iniciarCatalogo();
 }
