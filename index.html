@@ -3,207 +3,64 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nextcomputación | Hardware Store</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1930'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-size='43' font-weight='bold' fill='%2338bdf8'%3EN%3C/text%3E%3C/svg%3E">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#080f1d;color:#f1f5f9;font-family:Arial,sans-serif}
-header{background:#101d30;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #263c56}
-.logo{font-size:23px;font-weight:bold;color:#38bdf8}
-nav a{color:white;text-decoration:none;margin:0 10px}
-.hero{padding:90px 8%;background:radial-gradient(circle at 80%,#16436d,#080f1d 65%)}
-.hero h1{font-size:clamp(38px,6vw,65px)}
-.hero h1 span{color:#38bdf8}
-.hero p{color:#b3c3d7;margin:20px 0;line-height:1.7}
-.btn{background:#0284c7;color:white;padding:12px 20px;border:0;border-radius:8px;cursor:pointer;text-decoration:none}
-section{padding:55px 7%}
-h2{text-align:center;margin-bottom:30px;font-size:30px}
-h2 span{color:#38bdf8}
-.search{width:100%;padding:15px;border:1px solid #34516e;background:#101f33;color:white;border-radius:9px;margin-bottom:20px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:30px}
-.filters button{padding:10px 15px;background:#142740;border:1px solid #34516e;color:white;border-radius:7px;cursor:pointer}
-.filters button.active,.filters button:hover{background:#0284c7}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#111f33;border:1px solid #263c56;padding:20px;border-radius:12px}
-.card:hover{border-color:#38bdf8}
-.card .emoji{font-size:40px;margin-bottom:15px}
-.card h3{margin:10px 0}
-.card p{color:#a8bad0;font-size:14px;line-height:1.6}
-.tag{color:#38bdf8;font-size:12px;font-weight:bold}
-.price{margin:15px 0;color:#facc15;font-weight:bold}
-.builder{max-width:700px;margin:auto;background:#101f33;padding:25px;border-radius:12px}
-select{width:100%;padding:13px;background:#172b45;color:white;border:1px solid #34516e;border-radius:7px;margin:10px 0 20px}
-footer{text-align:center;padding:35px;background:#050a13;color:#8da2bb}
-@media(max-width:650px){header{flex-direction:column;gap:15px}nav a{font-size:13px;margin:0 5px}}
-</style>
+<link rel="stylesheet" href="static/css/styles.css">
 </head>
 <body>
 
-<header>
-<div class="logo">NEXТ COMPUTACIÓN</div>
-<nav>
-<a href="#inicio">Inicio</a>
-<a href="#catalogo">Catálogo</a>
-<a href="#armador">Armador PC</a>
-</nav>
+<header class="header">
+ <a class="logo" href="#inicio">NEXT<span>COMPUTACIÓN</span></a>
+ <nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#catalogo">Catálogo</a>
+  <a href="#armador">Armador PC</a>
+ </nav>
 </header>
 
-<div class="hero" id="inicio">
-<h1>Tu PC comienza<br><span>con los mejores componentes.</span></h1>
-<p>Procesadores, memorias, gráficas y todo lo que necesitás para construir tu PC.</p>
-<a href="#catalogo" class="btn">Explorar catálogo</a>
-</div>
+<section class="hero" id="inicio">
+ <div class="hero-content">
+  <span class="eyebrow">TECNOLOGÍA · HARDWARE · GAMING</span>
+  <h1>Potenciá tu mundo.<br><span>Elegí tu próximo hardware.</span></h1>
+  <p>Encontrá procesadores, memorias, placas de video y todo para tu próxima PC.</p>
+  <a class="btn" href="#catalogo">Explorar catálogo</a>
+ </div>
+</section>
 
 <section id="catalogo">
-<h2>Catálogo de <span>productos</span></h2>
-<input class="search" id="search" placeholder="Buscar procesadores, RAM, marcas..." oninput="render()">
-<div class="filters" id="filters"></div>
-<div class="products" id="products"></div>
+ <h2>Catálogo de <span>productos</span></h2>
+ <p class="intro">Componentes y periféricos de las principales marcas.</p>
+ <input id="search" class="search" placeholder="Buscar marca, modelo o producto...">
+ <div id="filters" class="filters"></div>
+ <div id="products" class="products"></div>
 </section>
 
 <section id="armador">
-<h2>Armador de <span>PC</span></h2>
-<div class="builder">
-<label>Procesador</label>
-<select id="cpu">
-<option>Intel Core i5-12400F</option>
-<option>AMD Ryzen 5 5600</option>
-<option>AMD Ryzen 5 7600</option>
-<option>Intel Core i7-12700K</option>
-</select>
-<label>Memoria RAM</label>
-<select id="ram">
-<option>Kingston Fury Beast DDR4 16GB</option>
-<option>Kingston Fury Beast DDR5 32GB</option>
-<option>Kingston ValueRAM DDR3 8GB</option>
-</select>
-<label>Placa de video</label>
-<select id="gpu">
-<option>GeForce RTX 4060</option>
-<option>Radeon RX 6600</option>
-<option>GeForce RTX 3060</option>
-<option>Radeon RX 7600</option>
-</select>
-<label>Almacenamiento</label>
-<select id="ssd">
-<option>Kingston NV2 1TB</option>
-<option>Samsung 990 PRO 1TB</option>
-<option>WD Blue SN580 1TB</option>
-</select>
-<button class="btn" onclick="build()">Generar PC</button>
-<div id="result" style="margin-top:20px;line-height:2"></div>
-</div>
+ <h2>Armador de <span>PC</span></h2>
+ <div class="builder">
+  <label for="cpu">Procesador</label>
+  <select id="cpu"></select>
+
+  <label for="ram">Memoria RAM</label>
+  <select id="ram"></select>
+
+  <label for="gpu">Placa de video</label>
+  <select id="gpu"></select>
+
+  <label for="ssd">Almacenamiento</label>
+  <select id="ssd"></select>
+
+  <button class="btn" id="buildButton">Generar configuración</button>
+  <div id="result"></div>
+ </div>
 </section>
 
 <footer>
-<h3>Nextcomputación</h3>
-<p>Hardware · Tecnología · Gaming</p>
-<p style="margin-top:12px">Propuesta web independiente · 2026</p>
+ <h3>Nextcomputación</h3>
+ <p>Hardware · Tecnología · Gaming</p>
+ <p>Propuesta web independiente · 2026</p>
 </footer>
 
-<script>
-const categories=[
-"Todos","Procesadores","Memorias RAM","Placas de video",
-"Motherboards","SSD y HDD","Fuentes","Gabinetes",
-"Refrigeración","Monitores","Periféricos"
-];
-
-const products=[
-["AMD Ryzen 5 5600","AMD","Procesadores","CPU de escritorio","🧠"],
-["AMD Ryzen 5 7600","AMD","Procesadores","CPU de escritorio","🧠"],
-["AMD Ryzen 7 7800X3D","AMD","Procesadores","CPU de escritorio","🧠"],
-["Intel Core i5-12400F","Intel","Procesadores","CPU de escritorio","🧠"],
-["Intel Core i5-13400F","Intel","Procesadores","CPU de escritorio","🧠"],
-["Intel Core i7-14700K","Intel","Procesadores","CPU de escritorio","🧠"],
-
-["Kingston ValueRAM DDR3 8GB","Kingston","Memorias RAM","DDR3","💾"],
-["Kingston Fury Beast DDR4 8GB","Kingston","Memorias RAM","DDR4","💾"],
-["Kingston Fury Beast DDR4 16GB","Kingston","Memorias RAM","DDR4","💾"],
-["Kingston Fury Beast DDR5 16GB","Kingston","Memorias RAM","DDR5","💾"],
-["Corsair Vengeance LPX DDR4 16GB","Corsair","Memorias RAM","DDR4","💾"],
-["Corsair Vengeance DDR5 32GB","Corsair","Memorias RAM","DDR5","💾"],
-["Crucial Pro DDR5 32GB","Crucial","Memorias RAM","DDR5","💾"],
-["G.Skill Ripjaws V DDR4 16GB","G.Skill","Memorias RAM","DDR4","💾"],
-
-["NVIDIA GeForce RTX 4060","NVIDIA","Placas de video","Gráfica","🎮"],
-["NVIDIA GeForce RTX 4070 SUPER","NVIDIA","Placas de video","Gráfica","🎮"],
-["NVIDIA GeForce RTX 3060","NVIDIA","Placas de video","Gráfica","🎮"],
-["AMD Radeon RX 6600","AMD","Placas de video","Gráfica","🎮"],
-["AMD Radeon RX 7600","AMD","Placas de video","Gráfica","🎮"],
-["AMD Radeon RX 7800 XT","AMD","Placas de video","Gráfica","🎮"],
-
-["ASUS TUF GAMING B550-PLUS","ASUS","Motherboards","AM4","🖥️"],
-["MSI MAG B650 TOMAHAWK WIFI","MSI","Motherboards","AM5","🖥️"],
-["Gigabyte B760M DS3H DDR4","Gigabyte","Motherboards","LGA1700","🖥️"],
-["ASRock B650M Pro RS","ASRock","Motherboards","AM5","🖥️"],
-
-["Samsung 990 PRO 1TB","Samsung","SSD y HDD","SSD NVMe","💿"],
-["Kingston NV2 1TB","Kingston","SSD y HDD","SSD NVMe","💿"],
-["WD Black SN850X 1TB","Western Digital","SSD y HDD","SSD NVMe","💿"],
-["Crucial P3 Plus 1TB","Crucial","SSD y HDD","SSD NVMe","💿"],
-
-["Corsair RM750e","Corsair","Fuentes","750W","⚡"],
-["Cooler Master MWE 650 Bronze V2","Cooler Master","Fuentes","650W","⚡"],
-["MSI MAG A750GL PCIE5","MSI","Fuentes","750W","⚡"],
-
-["Corsair 4000D Airflow","Corsair","Gabinetes","Mid Tower","🖥️"],
-["NZXT H5 Flow","NZXT","Gabinetes","Mid Tower","🖥️"],
-["Cooler Master MasterBox Q300L","Cooler Master","Gabinetes","Micro ATX","🖥️"],
-
-["DeepCool AK620","DeepCool","Refrigeración","Disipador","❄️"],
-["Noctua NH-D15","Noctua","Refrigeración","Disipador","❄️"],
-["Corsair iCUE H100i Elite","Corsair","Refrigeración","Refrigeración líquida","❄️"],
-
-["LG UltraGear 27GP850-B","LG","Monitores","27 pulgadas","🖥️"],
-["ASUS TUF VG27AQ","ASUS","Monitores","27 pulgadas","🖥️"],
-["Samsung Odyssey G5","Samsung","Monitores","Gaming","🖥️"],
-
-["Logitech G Pro X Superlight 2","Logitech","Periféricos","Mouse","🖱️"],
-["Logitech G502 HERO","Logitech","Periféricos","Mouse","🖱️"],
-["Corsair K70 RGB PRO","Corsair","Periféricos","Teclado","⌨️"],
-["HyperX Cloud III","HyperX","Periféricos","Auriculares","🎧"]
-];
-
-let current="Todos";
-
-function renderFilters(){
-document.getElementById("filters").innerHTML=categories.map(c=>
-`<button class="${c===current?'active':''}" onclick="setCategory('${c}')">${c}</button>`
-).join("");
-}
-
-function setCategory(c){
-current=c;
-render();
-}
-
-function render(){
-renderFilters();
-let q=document.getElementById("search").value.toLowerCase();
-let list=products.filter(p=>
-(current==="Todos"||p[2]===current)&&
-p.join(" ").toLowerCase().includes(q)
-);
-document.getElementById("products").innerHTML=list.map(p=>`
-<div class="card">
-<div class="emoji">${p[4]}</div>
-<span class="tag">${p[1]} · ${p[2]}</span>
-<h3>${p[0]}</h3>
-<p>${p[3]}</p>
-<div class="price">Consultar precio</div>
-</div>`).join("")||"<p>No se encontraron productos.</p>";
-}
-
-function build(){
-document.getElementById("result").innerHTML=
-"<h3>Tu configuración</h3>"+
-"Procesador: "+document.getElementById("cpu").value+"<br>"+
-"RAM: "+document.getElementById("ram").value+"<br>"+
-"Gráfica: "+document.getElementById("gpu").value+"<br>"+
-"Almacenamiento: "+document.getElementById("ssd").value;
-}
-render();
-</script>
+<script src="static/js/app.js" defer></script>
 </body>
 </html>
