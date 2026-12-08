@@ -6,32 +6,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Nextcomputación | Hardware Store</title>
-    <meta name="description" content="Catálogo de hardware, componentes y tecnología para PC.">
+    <meta name="description" content="Encontrá procesadores, placas de video, memorias, motherboards y componentes para tu PC en Nextcomputación.">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1425'/%3E%3Ctext x='50%25' y='55%25' font-size='35' text-anchor='middle' fill='%2300d4ff' font-family='Arial' font-weight='bold'%3EN%3C/text%3E%3C/svg%3E">
 
-    <link rel="stylesheet" href="static/css/styles.css">
-    <link rel="stylesheet" href="static/css/catalog.css">
-    <link rel="stylesheet" href="static/css/products.css">
-    <link rel="stylesheet" href="static/css/responsive.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 
-    <script type="module" src="static/js/app.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/armador.js') }}" defer></script>
 </head>
 
 <body>
 
     <!-- ENCABEZADO -->
     <header class="header">
-        <nav class="navbar">
+        <nav class="navbar container">
 
             <a href="#" class="logo">
                 NEXT<span>COMPUTACIÓN</span>
             </a>
 
             <div class="nav-links">
-                <a href="#">Inicio</a>
+                <a href="#inicio">Inicio</a>
                 <a href="#catalogo">Productos</a>
                 <a href="#marcas">Marcas</a>
                 <a href="#contacto">Contacto</a>
@@ -44,215 +40,231 @@
         </nav>
     </header>
 
-
     <!-- PORTADA -->
-    <section class="hero">
+    <section class="hero" id="inicio">
+        <div class="hero-overlay"></div>
 
-        <div class="hero-content">
-
-            <div class="eyebrow">
-                NEXTCOMPUTACIÓN / HARDWARE STORE
-            </div>
+        <div class="container hero-content">
+            <span class="hero-label">NEXTCOMPUTACIÓN · HARDWARE STORE</span>
 
             <h1>
-                EL PODER DE TU PC.
-                <br>
-                <span>EMPIEZA ACÁ.</span>
+                POTENCIÁ TU
+                <span>EXPERIENCIA</span>
             </h1>
 
             <p>
-                Descubrí componentes, tecnología y periféricos
-                para construir tu próxima computadora.
+                Encontrá los componentes que necesitás para construir,
+                actualizar y mejorar tu computadora.
             </p>
 
-            <a href="#catalogo" class="primary">
-                EXPLORAR CATÁLOGO →
-            </a>
+            <div class="hero-actions">
+                <a href="#catalogo" class="primary-button">
+                    Explorar catálogo
+                </a>
 
+                <a href="#marcas" class="secondary-button">
+                    Ver marcas
+                </a>
+            </div>
         </div>
 
+        <div class="hero-bottom container">
+            <span>TECNOLOGÍA</span>
+            <span>RENDIMIENTO</span>
+            <span>GAMING</span>
+        </div>
     </section>
 
-
-    <!-- CARACTERÍSTICAS -->
+    <!-- VENTAJAS -->
     <section class="features">
+        <div class="container features-grid">
 
-        <div class="feature">
-            <strong>01 / Hardware</strong>
-            <p>Componentes para cada tipo de computadora.</p>
+            <article class="feature">
+                <span class="feature-icon">▣</span>
+                <div>
+                    <h3>Hardware</h3>
+                    <p>Componentes para cada necesidad.</p>
+                </div>
+            </article>
+
+            <article class="feature">
+                <span class="feature-icon">⌕</span>
+                <div>
+                    <h3>Explorá</h3>
+                    <p>Buscá por categoría y fabricante.</p>
+                </div>
+            </article>
+
+            <article class="feature">
+                <span class="feature-icon">⚙</span>
+                <div>
+                    <h3>Armá tu PC</h3>
+                    <p>Elegí los componentes de tu equipo.</p>
+                </div>
+            </article>
+
         </div>
-
-        <div class="feature">
-            <strong>02 / Gaming</strong>
-            <p>Equipamiento para llevar tu experiencia al siguiente nivel.</p>
-        </div>
-
-        <div class="feature">
-            <strong>03 / Tecnología</strong>
-            <p>Marcas reconocidas y productos de calidad.</p>
-        </div>
-
     </section>
-
 
     <!-- CATÁLOGO -->
-    <main>
+    <main class="container catalog-section" id="catalogo">
 
-        <section id="catalogo" class="catalog-section">
-
-            <div class="section-heading">
-
-                <div>
-                    <span class="eyebrow">NUESTRO HARDWARE</span>
-                    <h2>Catálogo de productos</h2>
-                    <p>Explorá nuestras familias de componentes.</p>
-                </div>
-
-                <span class="counter" id="total">
-                    0 productos
-                </span>
-
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">NUESTROS PRODUCTOS</span>
+                <h2>Catálogo de hardware</h2>
+                <p>Explorá los componentes y encontrá lo que buscás.</p>
             </div>
 
+            <span class="counter" id="total">Cargando...</span>
+        </div>
 
-            <!-- BUSCADOR -->
-            <div class="search-area">
+        <!-- BUSCADOR -->
+        <div class="search-panel">
+
+            <div class="search-box">
+                <span class="search-icon">⌕</span>
 
                 <input
                     id="search"
                     type="search"
-                    placeholder="Buscar modelo, fabricante o componente..."
+                    placeholder="Buscar procesadores, placas de video, memorias..."
                     autocomplete="off"
                 >
 
                 <button id="searchButton" type="button">
                     BUSCAR
                 </button>
-
             </div>
 
+            <div class="filter-controls">
 
-            <!-- CUERPO DEL CATÁLOGO -->
-            <div class="catalog-layout">
+                <select id="brandFilter">
+                    <option value="Todas">Todas las marcas</option>
+                </select>
 
-                <!-- COLUMNA DE CATEGORÍAS -->
-                <aside class="catalog-sidebar">
+                <select id="sortFilter">
+                    <option value="nombre">Orden alfabético</option>
+                    <option value="marca">Ordenar por marca</option>
+                </select>
 
-                    <div class="sidebar-heading">
-                        <span>CATEGORÍAS</span>
-                        <span class="sidebar-indicator"></span>
-                    </div>
+                <button id="clearFilters" class="clear-button" type="button">
+                    Limpiar filtros
+                </button>
 
-                    <div id="categories" class="categories">
+            </div>
+        </div>
 
-                        <!-- Las categorías se generan desde catalog.js -->
+        <!-- CONTENIDO -->
+        <div class="catalog-layout">
 
-                    </div>
-
-                </aside>
-
-
-                <!-- PRODUCTOS -->
-                <div class="catalog-content">
-
-                    <div class="catalog-toolbar">
-
-                        <div>
-                            <h3 id="catalogTitle">Todos los productos</h3>
-                            <p id="catalogDescription">
-                                Explorá el catálogo completo.
-                            </p>
-                        </div>
-
-                        <div class="catalog-controls">
-
-                            <select id="brandFilter">
-                                <option value="">Todas las marcas</option>
-                            </select>
-
-                            <select id="sortFilter">
-                                <option value="default">Orden recomendado</option>
-                                <option value="name-asc">Nombre A-Z</option>
-                                <option value="name-desc">Nombre Z-A</option>
-                                <option value="brand">Fabricante</option>
-                            </select>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- LISTADO DINÁMICO -->
-                    <div id="products" class="catalog-grid">
-
-                        <!-- Los productos se generan desde products.js -->
-
-                    </div>
-
-
-                    <!-- MENSAJE SIN RESULTADOS -->
-                    <div id="noResults" class="no-results" hidden>
-
-                        <h3>No encontramos productos</h3>
-
-                        <p>
-                            Probá con otro nombre o seleccioná
-                            una categoría diferente.
-                        </p>
-
-                        <button id="clearFilters" type="button">
-                            LIMPIAR FILTROS
-                        </button>
-
-                    </div>
-
+            <aside class="sidebar">
+                <div class="sidebar-heading">
+                    <span>CATEGORÍAS</span>
+                    <span class="sidebar-symbol">☰</span>
                 </div>
 
-            </div>
+                <div id="categories" class="categories">
+                    <p>Cargando categorías...</p>
+                </div>
+            </aside>
 
-        </section>
+            <section class="catalog-content">
 
+                <div class="catalog-heading">
+                    <div>
+                        <h3 id="catalogTitle">Catálogo de productos</h3>
+                        <p id="catalogDescription">
+                            Explorá nuestro catálogo.
+                        </p>
+                    </div>
+                </div>
 
-        <!-- MARCAS -->
-        <section class="brands" id="marcas">
+                <div id="products" class="products-grid">
+                    <div class="loading-message">
+                        Cargando productos...
+                    </div>
+                </div>
 
-            <span class="eyebrow">FABRICANTES</span>
+                <div id="noResults" class="no-results" hidden>
+                    <span>⌕</span>
+                    <h3>No encontramos productos</h3>
+                    <p>Probá con otra búsqueda o limpiá los filtros.</p>
+                </div>
 
-            <h2>Trabajamos con grandes marcas</h2>
-
-            <p>
-                Tecnología para construir tu próximo equipo.
-            </p>
-
-            <div class="brand-list">
-                <span>INTEL</span>
-                <span>AMD</span>
-                <span>NVIDIA</span>
-                <span>ASUS</span>
-                <span>MSI</span>
-                <span>GIGABYTE</span>
-                <span>KINGSTON</span>
-                <span>SAMSUNG</span>
-            </div>
-
-        </section>
-
+            </section>
+        </div>
     </main>
 
+    <!-- MARCAS -->
+    <section class="brands-section" id="marcas">
+        <div class="container">
 
-    <!-- PIE DE PÁGINA -->
-    <footer id="contacto">
+            <div class="section-heading centered">
+                <span class="eyebrow">FABRICANTES</span>
+                <h2>Marcas de tecnología</h2>
+                <p>Conocé algunos de los fabricantes presentes en nuestro catálogo.</p>
+            </div>
 
-        <strong>
-            NEXT<span>COMPUTACIÓN</span>
-        </strong>
+            <div class="brands-grid">
+                <div class="brand-card intel">INTEL</div>
+                <div class="brand-card amd">AMD</div>
+                <div class="brand-card nvidia">NVIDIA</div>
+                <div class="brand-card asus">ASUS</div>
+                <div class="brand-card msi">MSI</div>
+                <div class="brand-card corsair">CORSAIR</div>
+                <div class="brand-card kingston">KINGSTON</div>
+                <div class="brand-card logitech">LOGITECH</div>
+            </div>
 
-        <p>Hardware · Tecnología · Gaming</p>
+        </div>
+    </section>
 
-        <p>
-            © 2026 Nextcomputación. Todos los derechos reservados.
-        </p>
+    <!-- ARMADOR -->
+    <section class="builder-section" id="armador">
+        <div class="container builder-content">
+            <div>
+                <span class="eyebrow">TU PRÓXIMO EQUIPO</span>
+                <h2>Armá tu propia PC</h2>
+                <p>
+                    Elegí tus componentes y prepará una configuración
+                    según tus necesidades.
+                </p>
+            </div>
 
+            <a href="#catalogo" class="primary-button">
+                Explorar componentes
+            </a>
+        </div>
+    </section>
+
+    <!-- PIE -->
+    <footer class="footer" id="contacto">
+        <div class="container footer-content">
+
+            <div>
+                <a href="#" class="logo">
+                    NEXT<span>COMPUTACIÓN</span>
+                </a>
+
+                <p>
+                    Tecnología, hardware y soluciones para tu computadora.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Navegación</h3>
+                <a href="#inicio">Inicio</a>
+                <a href="#catalogo">Productos</a>
+                <a href="#marcas">Marcas</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Nextcomputación. Todos los derechos reservados.</p>
+        </div>
     </footer>
 
 </body>
