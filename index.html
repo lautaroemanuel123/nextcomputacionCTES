@@ -2,63 +2,90 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nextcomputación | Hardware Store</title>
-<link rel="stylesheet" href="static/css/styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nextcomputación | Hardware Store</title>
+    <meta name="description" content="Hardware, componentes y tecnología para PC.">
+    <link rel="stylesheet" href="static/css/styles.css">
 </head>
 <body>
 
 <header class="header">
- <a class="logo" href="#inicio">NEXT<span>COMPUTACIÓN</span></a>
- <nav>
-  <a href="#inicio">Inicio</a>
-  <a href="#catalogo">Catálogo</a>
-  <a href="#armador">Armador PC</a>
- </nav>
+    <nav class="navbar">
+        <a href="#" class="logo">NEXT<span>COMPUTACIÓN</span></a>
+        <div class="nav-links">
+            <a href="#">Inicio</a>
+            <a href="#catalogo">Productos</a>
+            <a href="#marcas">Marcas</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+        <a href="#catalogo" class="nav-button">Explorar tienda</a>
+    </nav>
 </header>
 
-<section class="hero" id="inicio">
- <div class="hero-content">
-  <span class="eyebrow">TECNOLOGÍA · HARDWARE · GAMING</span>
-  <h1>Potenciá tu mundo.<br><span>Elegí tu próximo hardware.</span></h1>
-  <p>Encontrá procesadores, memorias, placas de video y todo para tu próxima PC.</p>
-  <a class="btn" href="#catalogo">Explorar catálogo</a>
- </div>
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">NEXTCOMPUTACIÓN / HARDWARE STORE</div>
+        <h1>EL PODER DE TU PC.<br><span>EMPIEZA ACÁ.</span></h1>
+        <p>Descubrí componentes, tecnología y periféricos para construir tu próxima computadora.</p>
+        <a href="#catalogo" class="primary">EXPLORAR CATÁLOGO →</a>
+    </div>
 </section>
 
-<section id="catalogo">
- <h2>Catálogo de <span>productos</span></h2>
- <p class="intro">Componentes y periféricos de las principales marcas.</p>
- <input id="search" class="search" placeholder="Buscar marca, modelo o producto...">
- <div id="filters" class="filters"></div>
- <div id="products" class="products"></div>
+<section class="features">
+    <div class="feature">
+        <strong>01 / Hardware</strong>
+        <p>Componentes para cada tipo de computadora.</p>
+    </div>
+    <div class="feature">
+        <strong>02 / Gaming</strong>
+        <p>Equipamiento para llevar tu experiencia al siguiente nivel.</p>
+    </div>
+    <div class="feature">
+        <strong>03 / Tecnología</strong>
+        <p>Marcas reconocidas y productos de calidad.</p>
+    </div>
 </section>
 
-<section id="armador">
- <h2>Armador de <span>PC</span></h2>
- <div class="builder">
-  <label for="cpu">Procesador</label>
-  <select id="cpu"></select>
+<main>
+    <section id="catalogo">
+        <div class="section-heading">
+            <div>
+                <h2>Catálogo de productos</h2>
+                <p>Encontrá el hardware que estás buscando.</p>
+            </div>
+            <span class="counter" id="total"></span>
+        </div>
 
-  <label for="ram">Memoria RAM</label>
-  <select id="ram"></select>
+        <div class="search-area">
+            <input id="search" type="search" placeholder="Buscar componentes...">
+            <button id="searchButton">BUSCAR</button>
+        </div>
 
-  <label for="gpu">Placa de video</label>
-  <select id="gpu"></select>
+        <div class="categories" id="categories"></div>
+        <div class="catalog-grid" id="products"></div>
+    </section>
 
-  <label for="ssd">Almacenamiento</label>
-  <select id="ssd"></select>
+    <section class="brands" id="marcas">
+        <h2>Trabajamos con grandes marcas</h2>
+        <p>Tecnología para construir tu próximo equipo.</p>
+        <div class="brand-list">
+            <span>intel</span>
+            <span>AMD</span>
+            <span>NVIDIA</span>
+            <span>ASUS</span>
+            <span>MSI</span>
+            <span>GIGABYTE</span>
+            <span>Kingston</span>
+            <span>Samsung</span>
+        </div>
+    </section>
+</main>
 
-  <button class="btn" id="buildButton">Generar configuración</button>
-  <div id="result"></div>
- </div>
-</section>
-
-<footer>
- <h3>Nextcomputación</h3>
- <p>Hardware · Tecnología · Gaming</p>
- <p>Propuesta web independiente · 2026</p>
+<footer id="contacto">
+    <strong>NEXT<span>COMPUTACIÓN</span></strong>
+    <p>Hardware · Tecnología · Gaming</p>
+    <p>© 2026 Nextcomputación. Todos los derechos reservados.</p>
 </footer>
 
 <script src="static/js/app.js" defer></script>
