@@ -1,177 +1,184 @@
 
-const categories=[
- "Todos","Procesadores","Memorias RAM","Placas de video",
- "Motherboards","SSD y HDD","Fuentes","Gabinetes",
- "Refrigeración","Monitores","Periféricos"
-];
-
-const products=[
- ["AMD Ryzen 5 5600","AMD","Procesadores","CPU de escritorio"],
- ["AMD Ryzen 5 7600","AMD","Procesadores","CPU de escritorio AM5"],
- ["AMD Ryzen 7 7800X3D","AMD","Procesadores","CPU gaming AM5"],
- ["Intel Core i5-12400F","Intel","Procesadores","CPU de escritorio"],
- ["Intel Core i5-13400F","Intel","Procesadores","CPU de escritorio"],
- ["Intel Core i7-14700K","Intel","Procesadores","CPU de alto rendimiento"],
-
- ["Kingston ValueRAM DDR3 8GB","Kingston","Memorias RAM","Memoria DDR3"],
- ["Kingston Fury Beast DDR4 8GB","Kingston","Memorias RAM","Memoria DDR4"],
- ["Kingston Fury Beast DDR4 16GB","Kingston","Memorias RAM","Memoria DDR4"],
- ["Kingston Fury Beast DDR5 16GB","Kingston","Memorias RAM","Memoria DDR5"],
- ["Corsair Vengeance LPX DDR4 16GB","Corsair","Memorias RAM","Memoria DDR4"],
- ["Corsair Vengeance DDR5 32GB","Corsair","Memorias RAM","Memoria DDR5"],
- ["Crucial Pro DDR5 32GB","Crucial","Memorias RAM","Memoria DDR5"],
- ["G.Skill Ripjaws V DDR4 16GB","G.Skill","Memorias RAM","Memoria DDR4"],
-
- ["NVIDIA GeForce RTX 4060","NVIDIA","Placas de video","Tarjeta gráfica"],
- ["NVIDIA GeForce RTX 4070 SUPER","NVIDIA","Placas de video","Tarjeta gráfica"],
- ["NVIDIA GeForce RTX 3060","NVIDIA","Placas de video","Tarjeta gráfica"],
- ["AMD Radeon RX 6600","AMD","Placas de video","Tarjeta gráfica"],
- ["AMD Radeon RX 7600","AMD","Placas de video","Tarjeta gráfica"],
- ["AMD Radeon RX 7800 XT","AMD","Placas de video","Tarjeta gráfica"],
-
- ["ASUS TUF GAMING B550-PLUS","ASUS","Motherboards","Socket AM4"],
- ["MSI MAG B650 TOMAHAWK WIFI","MSI","Motherboards","Socket AM5"],
- ["Gigabyte B760M DS3H DDR4","Gigabyte","Motherboards","Socket LGA1700"],
- ["ASRock B650M Pro RS","ASRock","Motherboards","Socket AM5"],
-
- ["Samsung 990 PRO 1TB","Samsung","SSD y HDD","SSD NVMe"],
- ["Kingston NV2 1TB","Kingston","SSD y HDD","SSD NVMe"],
- ["WD Black SN850X 1TB","Western Digital","SSD y HDD","SSD NVMe"],
- ["Crucial P3 Plus 1TB","Crucial","SSD y HDD","SSD NVMe"],
-
- ["Corsair RM750e","Corsair","Fuentes","Fuente de 750W"],
- ["Cooler Master MWE 650 Bronze V2","Cooler Master","Fuentes","Fuente de 650W"],
- ["MSI MAG A750GL PCIE5","MSI","Fuentes","Fuente de 750W"],
-
- ["Corsair 4000D Airflow","Corsair","Gabinetes","Gabinete Mid Tower"],
- ["NZXT H5 Flow","NZXT","Gabinetes","Gabinete Mid Tower"],
- ["Cooler Master MasterBox Q300L","Cooler Master","Gabinetes","Gabinete Micro ATX"],
-
- ["DeepCool AK620","DeepCool","Refrigeración","Disipador de CPU"],
- ["Noctua NH-D15","Noctua","Refrigeración","Disipador de CPU"],
- ["Corsair iCUE H100i Elite","Corsair","Refrigeración","Refrigeración líquida"],
-
- ["LG UltraGear 27GP850-B","LG","Monitores","Monitor de 27 pulgadas"],
- ["ASUS TUF VG27AQ","ASUS","Monitores","Monitor gaming de 27 pulgadas"],
- ["Samsung Odyssey G5","Samsung","Monitores","Monitor gaming"],
-
- ["Logitech G Pro X Superlight 2","Logitech","Periféricos","Mouse gaming"],
- ["Logitech G502 HERO","Logitech","Periféricos","Mouse gaming"],
- ["Corsair K70 RGB PRO","Corsair","Periféricos","Teclado mecánico"],
- ["HyperX Cloud III","HyperX","Periféricos","Auriculares gaming"]
-];
-
-const productImages={
- "Intel Core i5-12400F":{
-  url:"https://elit-prod.s3.amazonaws.com/p/15346/i/x6FFj_m.webp",
-  source:"Elit"
- },
- "AMD Ryzen 5 7600":{
-  url:"https://images.elit.com.ar/p/16673/i/8AiKy_m.webp",
-  source:"Elit"
- },
- "AMD Ryzen 7 7800X3D":{
-  url:"https://elit-prod.s3.amazonaws.com/p/16801/i/Sdpa5_m.webp",
-  source:"Elit"
- },
- "Intel Core i7-14700K":{
-  url:"https://elit-prod.s3.amazonaws.com/p/17085/i/2xcA5_m.webp",
-  source:"Elit"
- }
+const fotos = {
+    cpu: "https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=700&q=85",
+    gpu: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=700&q=85",
+    ram: "https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=700&q=85",
+    motherboard: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=85",
+    storage: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=700&q=85",
+    case: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=700&q=85",
+    monitor: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=85",
+    peripherals: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=85",
+    cooling: "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=700&q=85",
+    psu: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=700&q=85"
 };
 
-let current="Todos";
+const productos = [
+    {n:"Intel Core i9-14900K",b:"Intel",c:"Procesadores",d:"24 núcleos · 32 hilos · LGA1700",i:"cpu"},
+    {n:"Intel Core i7-14700K",b:"Intel",c:"Procesadores",d:"20 núcleos · 28 hilos · LGA1700",i:"cpu"},
+    {n:"Intel Core i5-14600K",b:"Intel",c:"Procesadores",d:"14 núcleos · 20 hilos · LGA1700",i:"cpu"},
+    {n:"Intel Core i5-12400F",b:"Intel",c:"Procesadores",d:"6 núcleos · 12 hilos · LGA1700",i:"cpu"},
+    {n:"Intel Core i3-12100F",b:"Intel",c:"Procesadores",d:"4 núcleos · 8 hilos · LGA1700",i:"cpu"},
+    {n:"Intel Core i5-3470",b:"Intel",c:"Procesadores",d:"4 núcleos · 4 hilos · LGA1155",i:"cpu"},
+    {n:"AMD Ryzen 9 9950X",b:"AMD",c:"Procesadores",d:"16 núcleos · 32 hilos · AM5",i:"cpu"},
+    {n:"AMD Ryzen 9 7900X",b:"AMD",c:"Procesadores",d:"12 núcleos · 24 hilos · AM5",i:"cpu"},
+    {n:"AMD Ryzen 7 7800X3D",b:"AMD",c:"Procesadores",d:"8 núcleos · 16 hilos · AM5",i:"cpu"},
+    {n:"AMD Ryzen 5 7600",b:"AMD",c:"Procesadores",d:"6 núcleos · 12 hilos · AM5",i:"cpu"},
+    {n:"AMD Ryzen 5 5600",b:"AMD",c:"Procesadores",d:"6 núcleos · 12 hilos · AM4",i:"cpu"},
 
-function renderFilters(){
- document.getElementById("filters").innerHTML=categories.map(c=>
-  `<button class="${c===current?'active':''}" data-category="${c}">${c}</button>`
- ).join("");
+    {n:"GeForce RTX 5090",b:"NVIDIA",c:"Placas de video",d:"32 GB GDDR7",i:"gpu"},
+    {n:"GeForce RTX 5080",b:"NVIDIA",c:"Placas de video",d:"16 GB GDDR7",i:"gpu"},
+    {n:"GeForce RTX 5070 Ti",b:"NVIDIA",c:"Placas de video",d:"16 GB GDDR7",i:"gpu"},
+    {n:"GeForce RTX 4070 SUPER",b:"NVIDIA",c:"Placas de video",d:"12 GB GDDR6X",i:"gpu"},
+    {n:"GeForce RTX 4060",b:"NVIDIA",c:"Placas de video",d:"8 GB GDDR6",i:"gpu"},
+    {n:"GeForce GTX 1050 Ti",b:"NVIDIA",c:"Placas de video",d:"4 GB GDDR5",i:"gpu"},
+    {n:"Radeon RX 9070 XT",b:"AMD",c:"Placas de video",d:"16 GB GDDR6",i:"gpu"},
+    {n:"Radeon RX 9060 XT",b:"AMD",c:"Placas de video",d:"16 GB GDDR6",i:"gpu"},
+    {n:"Radeon RX 7800 XT",b:"AMD",c:"Placas de video",d:"16 GB GDDR6",i:"gpu"},
+    {n:"Radeon RX 6600",b:"AMD",c:"Placas de video",d:"8 GB GDDR6",i:"gpu"},
+
+    {n:"Kingston Fury Beast 16 GB DDR4",b:"Kingston",c:"Memorias RAM",d:"3200 MHz",i:"ram"},
+    {n:"Kingston Fury Beast 32 GB DDR5",b:"Kingston",c:"Memorias RAM",d:"6000 MHz",i:"ram"},
+    {n:"Corsair Vengeance 16 GB DDR4",b:"Corsair",c:"Memorias RAM",d:"3200 MHz",i:"ram"},
+    {n:"Corsair Vengeance 32 GB DDR5",b:"Corsair",c:"Memorias RAM",d:"6000 MHz",i:"ram"},
+    {n:"G.Skill Trident Z5 32 GB",b:"G.Skill",c:"Memorias RAM",d:"DDR5 RGB",i:"ram"},
+
+    {n:"ASUS ROG STRIX Z790-E",b:"ASUS",c:"Motherboards",d:"Intel · LGA1700 · DDR5",i:"motherboard"},
+    {n:"MSI MAG B650 Tomahawk",b:"MSI",c:"Motherboards",d:"AMD · AM5 · DDR5",i:"motherboard"},
+    {n:"Gigabyte B550 AORUS Elite",b:"Gigabyte",c:"Motherboards",d:"AMD · AM4 · DDR4",i:"motherboard"},
+    {n:"ASRock B450M Pro4",b:"ASRock",c:"Motherboards",d:"AMD · AM4 · DDR4",i:"motherboard"},
+    {n:"ASUS PRIME H610M-K",b:"ASUS",c:"Motherboards",d:"Intel · LGA1700 · DDR4",i:"motherboard"},
+
+    {n:"Samsung 990 PRO 2 TB",b:"Samsung",c:"Almacenamiento",d:"SSD NVMe PCIe 4.0",i:"storage"},
+    {n:"Kingston NV2 1 TB",b:"Kingston",c:"Almacenamiento",d:"SSD NVMe PCIe 4.0",i:"storage"},
+    {n:"WD Black SN850X 2 TB",b:"Western Digital",c:"Almacenamiento",d:"SSD NVMe PCIe 4.0",i:"storage"},
+    {n:"Crucial MX500 1 TB",b:"Crucial",c:"Almacenamiento",d:"SSD SATA",i:"storage"},
+    {n:"Seagate Barracuda 2 TB",b:"Seagate",c:"Almacenamiento",d:"HDD SATA 7200 RPM",i:"storage"},
+
+    {n:"Corsair RM850e",b:"Corsair",c:"Fuentes",d:"850 W · 80 Plus Gold",i:"psu"},
+    {n:"EVGA 600 BR",b:"EVGA",c:"Fuentes",d:"600 W · 80 Plus Bronze",i:"psu"},
+    {n:"MSI MAG A650BN",b:"MSI",c:"Fuentes",d:"650 W · 80 Plus Bronze",i:"psu"},
+    {n:"Seasonic Focus GX-750",b:"Seasonic",c:"Fuentes",d:"750 W · 80 Plus Gold",i:"psu"},
+
+    {n:"Corsair 4000D Airflow",b:"Corsair",c:"Gabinetes",d:"Mid Tower · Airflow",i:"case"},
+    {n:"NZXT H5 Flow",b:"NZXT",c:"Gabinetes",d:"Mid Tower · Vidrio",i:"case"},
+    {n:"Cooler Master TD500 Mesh",b:"Cooler Master",c:"Gabinetes",d:"Mid Tower · Mesh",i:"case"},
+    {n:"DeepCool CC560",b:"DeepCool",c:"Gabinetes",d:"Mid Tower · RGB",i:"case"},
+
+    {n:"DeepCool AK620",b:"DeepCool",c:"Refrigeración",d:"Doble torre",i:"cooling"},
+    {n:"Cooler Master Hyper 212",b:"Cooler Master",c:"Refrigeración",d:"Disipador por aire",i:"cooling"},
+    {n:"Corsair iCUE H100i",b:"Corsair",c:"Refrigeración",d:"Líquida · 240 mm",i:"cooling"},
+    {n:"Arctic Liquid Freezer III 360",b:"Arctic",c:"Refrigeración",d:"Líquida · 360 mm",i:"cooling"},
+
+    {n:"ASUS TUF VG27AQ",b:"ASUS",c:"Monitores",d:"27 pulgadas · QHD · 165 Hz",i:"monitor"},
+    {n:"Samsung Odyssey G5",b:"Samsung",c:"Monitores",d:"27 pulgadas · QHD · 165 Hz",i:"monitor"},
+    {n:"LG UltraGear 24GN60R",b:"LG",c:"Monitores",d:"24 pulgadas · Full HD · 144 Hz",i:"monitor"},
+    {n:"AOC 24G2SP",b:"AOC",c:"Monitores",d:"24 pulgadas · Full HD · 165 Hz",i:"monitor"},
+
+    {n:"Logitech G502 HERO",b:"Logitech",c:"Periféricos",d:"Mouse gaming · 25K DPI",i:"peripherals"},
+    {n:"Razer DeathAdder V3",b:"Razer",c:"Periféricos",d:"Mouse gaming",i:"peripherals"},
+    {n:"HyperX Alloy Origins",b:"HyperX",c:"Periféricos",d:"Teclado mecánico",i:"peripherals"},
+    {n:"Logitech G Pro X",b:"Logitech",c:"Periféricos",d:"Auriculares gaming",i:"peripherals"}
+];
+
+let categoriaActual = "Todos";
+
+const categorias = ["Todos", ...new Set(productos.map(p => p.c))];
+
+function crearCategorias() {
+    const contenedor = document.getElementById("categories");
+    contenedor.innerHTML = "";
+
+    categorias.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "category" + (cat === categoriaActual ? " active" : "");
+        btn.textContent = cat;
+
+        btn.addEventListener("click", () => {
+            categoriaActual = cat;
+            crearCategorias();
+            render();
+        });
+
+        contenedor.appendChild(btn);
+    });
 }
 
-function render(){
- renderFilters();
+function render() {
+    const busqueda = document.getElementById("search").value.toLowerCase().trim();
 
- const q=document.getElementById("search").value.toLowerCase();
+    const filtrados = productos.filter(p => {
+        const coincideCategoria = categoriaActual === "Todos" || p.c === categoriaActual;
+        const coincideBusqueda = [p.n, p.b, p.c, p.d]
+            .join(" ").toLowerCase().includes(busqueda);
 
- const list=products.filter(p=>
-  (current==="Todos"||p[2]===current)&&
-  p.join(" ").toLowerCase().includes(q)
- );
+        return coincideCategoria && coincideBusqueda;
+    });
 
- document.getElementById("products").innerHTML=list.map(p=>{
-  const photo=productImages[p[0]];
+    document.getElementById("total").textContent = filtrados.length + " productos";
 
-  return `
-   <article class="card">
-    <div class="product-visual">
-     ${photo ? `
-      <div class="product-photo">
-       <img src="${photo.url}" alt="${p[0]}" loading="lazy"
-       onerror="this.parentElement.innerHTML='<div class=photo-pending><strong>${p[1]}</strong>Imagen no disponible</div>'">
-      </div>
-     ` : `
-      <div class="photo-pending">
-       <strong>${p[1]}</strong>
-       Fotografía pendiente de verificar
-      </div>
-     `}
-    </div>
-    <div class="card-content">
-     <span class="tag">${p[1]} · ${p[2]}</span>
-     <h3>${p[0]}</h3>
-     <p>${p[3]}</p>
-     <div class="price">Consultar precio</div>
-     ${photo?`<small>Imagen de catálogo: ${photo.source}</small>`:""}
-     <button class="card-button" data-product="${p[0]}">Consultar producto</button>
-    </div>
-   </article>
-  `;
- }).join("")||"<p>No se encontraron productos.</p>";
+    const contenedor = document.getElementById("products");
+    contenedor.innerHTML = "";
+
+    if (!filtrados.length) {
+        contenedor.innerHTML = '<div class="no-results">No encontramos productos con esa búsqueda.</div>';
+        return;
+    }
+
+    filtrados.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "product";
+
+        const imageBox = document.createElement("div");
+        imageBox.className = "product-image";
+
+        const img = document.createElement("img");
+        img.src = fotos[p.i];
+        img.alt = p.n;
+        img.loading = "lazy";
+
+        const tag = document.createElement("span");
+        tag.className = "product-tag";
+        tag.textContent = p.c;
+
+        imageBox.append(img, tag);
+
+        const info = document.createElement("div");
+        info.className = "product-info";
+
+        const brand = document.createElement("div");
+        brand.className = "product-brand";
+        brand.textContent = p.b;
+
+        const title = document.createElement("h3");
+        title.textContent = p.n;
+
+        const description = document.createElement("p");
+        description.className = "product-description";
+        description.textContent = p.d;
+
+        const bottom = document.createElement("div");
+        bottom.className = "product-bottom";
+
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = "Consultar precio";
+
+        const button = document.createElement("button");
+        button.className = "consult";
+        button.textContent = "Ver producto";
+        button.addEventListener("click", () => {
+            alert(p.n + "\n" + p.b + "\n" + p.d + "\n\nConsultá disponibilidad y precio.");
+        });
+
+        bottom.append(price, button);
+        info.append(brand, title, description, bottom);
+        card.append(imageBox, info);
+        contenedor.appendChild(card);
+    });
 }
 
-function fillBuilder(){
- const choices={
-  cpu:products.filter(p=>p[2]==="Procesadores"),
-  ram:products.filter(p=>p[2]==="Memorias RAM"),
-  gpu:products.filter(p=>p[2]==="Placas de video"),
-  ssd:products.filter(p=>p[2]==="SSD y HDD")
- };
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("searchButton").addEventListener("click", render);
 
- Object.entries(choices).forEach(([id,items])=>{
-  document.getElementById(id).innerHTML=items.map(p=>
-   `<option>${p[0]}</option>`
-  ).join("");
- });
-}
-
-function build(){
- document.getElementById("result").innerHTML=
-  "<h3>Tu configuración</h3>"+
-  "Procesador: "+document.getElementById("cpu").value+"<br>"+
-  "RAM: "+document.getElementById("ram").value+"<br>"+
-  "Placa de video: "+document.getElementById("gpu").value+"<br>"+
-  "Almacenamiento: "+document.getElementById("ssd").value;
-}
-
-function consultar(nombre){
- alert("Producto seleccionado: "+nombre+". Consultá disponibilidad y precio.");
-}
-
-document.getElementById("search").addEventListener("input",render);
-
-document.getElementById("filters").addEventListener("click",event=>{
- const button=event.target.closest("button[data-category]");
- if(!button)return;
- current=button.dataset.category;
- render();
-});
-
-document.getElementById("products").addEventListener("click",event=>{
- const button=event.target.closest("button[data-product]");
- if(button)consultar(button.dataset.product);
-});
-
-document.getElementById("buildButton").addEventListener("click",build);
-
-fillBuilder();
+crearCategorias();
 render();
