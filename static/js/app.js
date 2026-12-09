@@ -7,9 +7,9 @@
 const BASE_IMAGENES = "static/img/productos/";
 
 /*
-  Imágenes individuales de empaques comerciales.
+  Imágenes reales obtenidas de fuentes web para productos del catálogo.
   Las imágenes externas tienen prioridad sobre las rutas locales.
-  No se sustituyen por fotografías genéricas.
+  No se utilizan imágenes generadas ni se inventan fotografías.
 */
 
 const IMAGENES_REALES = {
@@ -21,6 +21,9 @@ const IMAGENES_REALES = {
 
   "Intel Core i5-14600K":
     "https://pegasus.hk/cdn-cgi/imagedelivery/gTpMHUmncPYPe7GoYL67Ag/2986a4cd-c2ef-4fff-506d-747e75d97200/public",
+
+  "Intel Core i5-12400F":
+    "https://img.try.com.ar/productos/procesador-intel-core-i5-12400f-4-4ghz-turbo-1700.webp",
 
   "Intel Core i3-12100F":
     "https://cdn.crosshairgaming.com.ar/07-09-2026-11-09-08_23-01-2025-04-01-13_micro-intel-core-i3-12100f-svideo-ccooler-s1700-0.webp",
@@ -46,8 +49,17 @@ const IMAGENES_REALES = {
   "GeForce RTX 5080":
     "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc4/Nvidia-GeForce-RTX-5080-retail-packaging-has-leaked-online.jpeg",
 
+  "GeForce RTX 5070 Ti":
+    "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:0,cw:3392,ch:1908,q:80/XE723Ygc6FrqX3CktD6LJ8.jpg",
+
+  "GeForce RTX 4070 SUPER":
+    "https://www.nvidia.com/content/dam/en-zz/Solutions/geforce/graphic-cards/40-series/rtx-4070-4070ti/geforce-rtx-4070-super-og-1200x630.jpg",
+
   "GeForce RTX 4060":
     "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:312,cw:2000,ch:1125,q:80/qgbTiZcbPQQst6ZjZ2DaM5.jpg",
+
+  "GeForce GTX 1050 Ti":
+    "https://5.imimg.com/data5/SELLER/Default/2025/2/487551322/CQ/CV/QZ/34046922/gigabyte-geforce-gtx-1050-ti-g1-gaming-4gb-graphics-card-500x500.jpg",
 
   "Radeon RX 9070 XT":
     "https://cdn.videocardz.com/1/2025/02/RX9070XT-GIGABYTE-1.jpg",
@@ -59,7 +71,61 @@ const IMAGENES_REALES = {
     "https://lanoc.org/images/reviews/2023/amd_radeon_rx_7800_xt/title.jpg",
 
   "Radeon RX 6600":
-    "https://app.contabilium.com/files/explorer/48428/Productos-Servicios/concepto-16102389.jpg"
+    "https://app.contabilium.com/files/explorer/48428/Productos-Servicios/concepto-16102389.jpg",
+
+  "Kingston Fury Beast 16 GB DDR4":
+    "https://http2.mlstatic.com/D_NQ_NP_780515-MLA99456729140_112025-O.webp",
+
+  "Kingston Fury Beast 32 GB DDR5":
+    "https://http2.mlstatic.com/D_NQ_NP_876975-CBT78878882430_092024-O.webp",
+
+  "G.Skill Trident Z5 32 GB":
+    "https://http2.mlstatic.com/D_NQ_NP_857718-CBT112641689479_062026-O.webp",
+
+  "ASUS ROG STRIX Z790-E":
+    "https://m.media-amazon.com/images/I/81cQQqzPcSL._AC_SL1500_.jpg",
+
+  "MSI MAG B650 Tomahawk":
+    "https://my-store.msi.com/cdn/shop/products/B650_Tomahawk_Wifi_1.png?v=1685525875&width=1000",
+
+  "Gigabyte B550 AORUS Elite":
+    "https://manuals.plus/asin/B08JHDL4WP.jpg",
+
+  "ASRock B450M Pro4":
+    "https://manuals.plus/asin/B07FVYKFXF.jpg",
+
+  "ASUS PRIME H610M-K":
+    "https://acdn-us.mitiendanube.com/stores/002/328/817/products/818txu20mnl-_ac_uf10001000_ql80_-adff9e48218fe6228f17921226858706-1024-1024.webp",
+
+  "Samsung 990 PRO 2 TB":
+    "https://http2.mlstatic.com/D_NQ_NP_836224-CBT108256787816_032026-O.webp",
+
+  "Kingston NV2 1 TB":
+    "https://m.media-amazon.com/images/I/71NfMZKkpQL._AC_SL1500_.jpg",
+
+  "WD Black SN850X 2 TB":
+    "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn850x-nvme-ssd/gallery/wd-black-sn850x-nvme-ssd-front.png",
+
+  "Crucial MX500 1 TB":
+    "https://http2.mlstatic.com/D_NQ_NP_928438-CBT118478039326_102026-O.webp",
+
+  "Seagate Barracuda 2 TB":
+    "https://cdn-reichelt.de/bilder/web/artikel_ws/E600%2FST2000DM008_01.jpg?type=Product&",
+
+  "Corsair RM850e":
+    "https://www.mercadolibre.com.ar/corsair-rm850e-2025-atx-31-pcie-51-ready-850w-power/p/MLA2133955074",
+
+  "MSI MAG A650BN":
+    "https://http2.mlstatic.com/D_NQ_NP_676710-MLA86046175870_062025-O.webp",
+
+  "Corsair 4000D Airflow":
+    "https://assets.corsair.com/image/upload/c_pad,q_85,h_1920,w_1920,f_auto/products/Cases/base-4000d-airflow-config/Gallery/4000D_AF_BLACK_01.webp",
+
+  "DeepCool AK620":
+    "https://acdn-us.mitiendanube.com/stores/008/300/750/products/deepcool-ak620-wh-01-8dc9fe13bed9b9716b17919209546086-480-0.webp",
+
+  "ASUS TUF VG27AQ":
+    "https://www.asus.com/media/global/gallery/2hntgr1bkgg8lc0t_setting_xxx_0_90_end_800.png"
 };
 
 /* =====================================================
