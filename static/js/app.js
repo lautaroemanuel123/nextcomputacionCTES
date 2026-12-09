@@ -28,6 +28,9 @@ const IMAGENES_RESPALDO = {
   "Intel Core i3-12100F":
     "https://cdn.crosshairgaming.com.ar/07-09-2026-11-09-08_23-01-2025-04-01-13_micro-intel-core-i3-12100f-svideo-ccooler-s1700-0.webp",
 
+  "Intel Core i5-3470":
+    "https://http2.mlstatic.com/D_NQ_NP_827121-MLA81619601734_012025-O.webp",
+
   "AMD Ryzen 9 9950X":
     "https://techwalker.co.in/uploads/product-imgs/pic/18128906451724160227.png",
 
@@ -79,6 +82,9 @@ const IMAGENES_RESPALDO = {
   "Kingston Fury Beast 32 GB DDR5":
     "https://http2.mlstatic.com/D_NQ_NP_876975-CBT78878882430_092024-O.webp",
 
+  "Corsair Vengeance 16 GB DDR4":
+    "https://http2.mlstatic.com/D_NQ_NP_816790-MLA99522485318_122025-O.webp",
+
   "Corsair Vengeance 32 GB DDR5":
     "https://http2.mlstatic.com/D_NQ_NP_665428-CBT118737428357_102026-O.webp",
 
@@ -113,10 +119,10 @@ const IMAGENES_RESPALDO = {
     "https://http2.mlstatic.com/D_NQ_NP_928438-CBT118478039326_102026-O.webp",
 
   "Seagate Barracuda 2 TB":
-    "https://cdn-reichelt.de/bilder/web/artikel_ws/E600%2FST2000DM008_01.jpg?type=Product&",
+    "https://images.ctfassets.net/5z56gn2a2s8n/fBRa6G58mwgsv1cFNTZfx/fefe5b0961fdd964c7cebd28e1e3b69e/st2000dm001-seagate-barracuda-3-5-inch0sata-hdd-2tb.jpg?fm=webp&q=75",
 
   "Corsair RM850e":
-    "https://www.mercadolibre.com.ar/corsair-rm850e-2025-atx-31-pcie-51-ready-850w-power/p/MLA2133955074",
+    "https://http2.mlstatic.com/D_NQ_NP_733364-CBT119561160857_102026-O.webp",
 
   "MSI MAG A650BN":
     "https://http2.mlstatic.com/D_NQ_NP_688006-CBT119017510064_112026-O.webp",
@@ -130,11 +136,23 @@ const IMAGENES_RESPALDO = {
   "NZXT H5 Flow":
     "https://nzxt.com/images/width=2000,format=auto/0c35fd267a94f8e7771197df562afd7287bd04cce4a2ae487697b50dfed23a51",
 
+  "Cooler Master TD500 Mesh":
+    "https://manuals.plus/asin/B0839Y7933.jpg",
+
+  "DeepCool CC560":
+    "https://http2.mlstatic.com/D_NQ_NP_781985-MLU72605870665_102023-O.webp",
+
   "DeepCool AK620":
     "https://acdn-us.mitiendanube.com/stores/008/300/750/products/deepcool-ak620-wh-01-8dc9fe13bed9b9716b17919209546086-480-0.webp",
 
   "Cooler Master Hyper 212":
     "https://acdn-us.mitiendanube.com/stores/006/990/490/products/143718-4fb22c6062934442a617894000021843-480-0.webp",
+
+  "Corsair iCUE H100i":
+    "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Liquid-Cooling/base-rgb-elite-coolers-config/Gallery/H100i_RGB_ELITE_01.webp",
+
+  "Arctic Liquid Freezer III 360":
+    "https://i.ytimg.com/vi/_4JxDKyAzwk/maxresdefault.jpg",
 
   "ASUS TUF VG27AQ":
     "https://www.asus.com/media/global/gallery/2hntgr1bkgg8lc0t_setting_xxx_0_90_end_800.png",
@@ -145,6 +163,9 @@ const IMAGENES_RESPALDO = {
   "LG UltraGear 24GN60R":
     "https://http2.mlstatic.com/D_NQ_NP_846714-MLA52559337335_112022-F.jpg",
 
+  "AOC 24G2SP":
+    "https://manuals.plus/wp-content/uploads/2023/09/AOC-24G2SP-24-Inch-FHD-IPS-Panel-165Hz-1ms-AdaptiveSync-Gaming-Monitor-1024x648.jpg",
+
   "Logitech G502 HERO":
     "https://mexx-img-2019.s3.amazonaws.com/Mouse-Gamer-Logitech-G502-Hero-Negro_35523_1.jpeg",
 
@@ -152,7 +173,10 @@ const IMAGENES_RESPALDO = {
     "https://assets3.razerzone.com/sgDEnyX_x_d_1xPfGNhx20_fgoU=/767x511/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fhe5%2Fhe0%2F9910830956574%2F250521-deathadder-v3-pro-black-1500x1000-1.jpg",
 
   "HyperX Alloy Origins":
-    "https://row.hyperx.com/cdn/shop/files/hyperx_alloy_origins_tw_1_top_down.jpg?v=1734473781"
+    "https://row.hyperx.com/cdn/shop/files/hyperx_alloy_origins_tw_1_top_down.jpg?v=1734473781",
+
+  "Logitech G Pro X":
+    "https://resource.logitechg.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-wireless/pro-wireless-headset-gallery-1.png"
 };
 
 /* =====================================================
