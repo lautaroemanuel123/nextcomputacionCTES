@@ -1,6 +1,163 @@
 "use strict";
 
+/* =====================================================
+   NEXTCOMPUTACIÓN — CATÁLOGO
+   ===================================================== */
+
 const BASE_IMAGENES = "static/img/productos/";
+
+/*
+  Respaldo con URLs reales obtenidas en búsqueda web para productos
+  del catálogo. La ruta local por empresa tiene prioridad primero.
+  No se utilizan imágenes generadas ni se inventan fotografías.
+*/
+
+const IMAGENES_RESPALDO = {
+  "Intel Core i9-14900K":
+    "https://shop.villman.com/cdn/shop/files/S1_4104061b-e400-4b02-a1f4-4cddb8193353_1024x.jpg?v=1715135810",
+
+  "Intel Core i7-14700K":
+    "https://i.ebayimg.com/images/g/58EAAOSwheRn5Z9i/s-l1200.jpg",
+
+  "Intel Core i5-14600K":
+    "https://pegasus.hk/cdn-cgi/imagedelivery/gTpMHUmncPYPe7GoYL67Ag/2986a4cd-c2ef-4fff-506d-747e75d97200/public",
+
+  "Intel Core i5-12400F":
+    "https://img.try.com.ar/productos/procesador-intel-core-i5-12400f-4-4ghz-turbo-1700.webp",
+
+  "Intel Core i3-12100F":
+    "https://cdn.crosshairgaming.com.ar/07-09-2026-11-09-08_23-01-2025-04-01-13_micro-intel-core-i3-12100f-svideo-ccooler-s1700-0.webp",
+
+  "AMD Ryzen 9 9950X":
+    "https://techwalker.co.in/uploads/product-imgs/pic/18128906451724160227.png",
+
+  "AMD Ryzen 9 7900X":
+    "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-9-7900x.jpg",
+
+  "AMD Ryzen 7 7800X3D":
+    "https://i.ebayimg.com/images/g/tOsAAeSwlnto7pKE/s-l1200.jpg",
+
+  "AMD Ryzen 5 7600":
+    "https://manuals.plus/asin/B0BMQJWBDM.jpg",
+
+  "AMD Ryzen 5 5600":
+    "https://http2.mlstatic.com/D_NQ_NP_704915-MLA99508825210_112025-O.webp",
+
+  "GeForce RTX 5090":
+    "https://media.rueducommerce.fr/ld/products/00/06/20/52/LD0006205238.jpg",
+
+  "GeForce RTX 5080":
+    "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc4/Nvidia-GeForce-RTX-5080-retail-packaging-has-leaked-online.jpeg",
+
+  "GeForce RTX 5070 Ti":
+    "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:0,cw:3392,ch:1908,q:80/XE723Ygc6FrqX3CktD6LJ8.jpg",
+
+  "GeForce RTX 4070 SUPER":
+    "https://www.nvidia.com/content/dam/en-zz/Solutions/geforce/graphic-cards/40-series/rtx-4070-4070ti/geforce-rtx-4070-super-og-1200x630.jpg",
+
+  "GeForce RTX 4060":
+    "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:312,cw:2000,ch:1125,q:80/qgbTiZcbPQQst6ZjZ2DaM5.jpg",
+
+  "GeForce GTX 1050 Ti":
+    "https://5.imimg.com/data5/SELLER/Default/2025/2/487551322/CQ/CV/QZ/34046922/gigabyte-geforce-gtx-1050-ti-g1-gaming-4gb-graphics-card-500x500.jpg",
+
+  "Radeon RX 9070 XT":
+    "https://cdn.videocardz.com/1/2025/02/RX9070XT-GIGABYTE-1.jpg",
+
+  "Radeon RX 9060 XT":
+    "https://cdn.black.com.ar/06-10-2026-09-16-01_2b923a4a1450151a6afbb58323fa0b40_sinmarca_xhan6jqf_cdn.webp",
+
+  "Radeon RX 7800 XT":
+    "https://lanoc.org/images/reviews/2023/amd_radeon_rx_7800_xt/title.jpg",
+
+  "Radeon RX 6600":
+    "https://app.contabilium.com/files/explorer/48428/Productos-Servicios/concepto-16102389.jpg",
+
+  "Kingston Fury Beast 16 GB DDR4":
+    "https://http2.mlstatic.com/D_NQ_NP_780515-MLA99456729140_112025-O.webp",
+
+  "Kingston Fury Beast 32 GB DDR5":
+    "https://http2.mlstatic.com/D_NQ_NP_876975-CBT78878882430_092024-O.webp",
+
+  "Corsair Vengeance 32 GB DDR5":
+    "https://http2.mlstatic.com/D_NQ_NP_665428-CBT118737428357_102026-O.webp",
+
+  "G.Skill Trident Z5 32 GB":
+    "https://http2.mlstatic.com/D_NQ_NP_857718-CBT112641689479_062026-O.webp",
+
+  "ASUS ROG STRIX Z790-E":
+    "https://m.media-amazon.com/images/I/81cQQqzPcSL._AC_SL1500_.jpg",
+
+  "MSI MAG B650 Tomahawk":
+    "https://my-store.msi.com/cdn/shop/products/B650_Tomahawk_Wifi_1.png?v=1685525875&width=1000",
+
+  "Gigabyte B550 AORUS Elite":
+    "https://manuals.plus/asin/B08JHDL4WP.jpg",
+
+  "ASRock B450M Pro4":
+    "https://manuals.plus/asin/B07FVYKFXF.jpg",
+
+  "ASUS PRIME H610M-K":
+    "https://acdn-us.mitiendanube.com/stores/002/328/817/products/818txu20mnl-_ac_uf10001000_ql80_-adff9e48218fe6228f17921226858706-1024-1024.webp",
+
+  "Samsung 990 PRO 2 TB":
+    "https://http2.mlstatic.com/D_NQ_NP_836224-CBT108256787816_032026-O.webp",
+
+  "Kingston NV2 1 TB":
+    "https://m.media-amazon.com/images/I/71NfMZKkpQL._AC_SL1500_.jpg",
+
+  "WD Black SN850X 2 TB":
+    "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn850x-nvme-ssd/gallery/wd-black-sn850x-nvme-ssd-front.png",
+
+  "Crucial MX500 1 TB":
+    "https://http2.mlstatic.com/D_NQ_NP_928438-CBT118478039326_102026-O.webp",
+
+  "Seagate Barracuda 2 TB":
+    "https://cdn-reichelt.de/bilder/web/artikel_ws/E600%2FST2000DM008_01.jpg?type=Product&",
+
+  "Corsair RM850e":
+    "https://www.mercadolibre.com.ar/corsair-rm850e-2025-atx-31-pcie-51-ready-850w-power/p/MLA2133955074",
+
+  "MSI MAG A650BN":
+    "https://http2.mlstatic.com/D_NQ_NP_688006-CBT119017510064_112026-O.webp",
+
+  "Seasonic Focus GX-750":
+    "https://m.media-amazon.com/images/I/811ojdONtGL._AC_SL1500_.jpg",
+
+  "Corsair 4000D Airflow":
+    "https://assets.corsair.com/image/upload/c_pad,q_85,h_1920,w_1920,f_auto/products/Cases/base-4000d-airflow-config/Gallery/4000D_AF_BLACK_01.webp",
+
+  "NZXT H5 Flow":
+    "https://nzxt.com/images/width=2000,format=auto/0c35fd267a94f8e7771197df562afd7287bd04cce4a2ae487697b50dfed23a51",
+
+  "DeepCool AK620":
+    "https://acdn-us.mitiendanube.com/stores/008/300/750/products/deepcool-ak620-wh-01-8dc9fe13bed9b9716b17919209546086-480-0.webp",
+
+  "Cooler Master Hyper 212":
+    "https://acdn-us.mitiendanube.com/stores/006/990/490/products/143718-4fb22c6062934442a617894000021843-480-0.webp",
+
+  "ASUS TUF VG27AQ":
+    "https://www.asus.com/media/global/gallery/2hntgr1bkgg8lc0t_setting_xxx_0_90_end_800.png",
+
+  "Samsung Odyssey G5":
+    "https://images.samsung.com/is/image/samsung/p6pim/ar/ls27ag550elxzb/gallery/ar-odyssey-g5-g55a-407983-ls27ag550elxzb-530679334?$1164_776_PNG$",
+
+  "LG UltraGear 24GN60R":
+    "https://http2.mlstatic.com/D_NQ_NP_846714-MLA52559337335_112022-F.jpg",
+
+  "Logitech G502 HERO":
+    "https://mexx-img-2019.s3.amazonaws.com/Mouse-Gamer-Logitech-G502-Hero-Negro_35523_1.jpeg",
+
+  "Razer DeathAdder V3":
+    "https://assets3.razerzone.com/sgDEnyX_x_d_1xPfGNhx20_fgoU=/767x511/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fhe5%2Fhe0%2F9910830956574%2F250521-deathadder-v3-pro-black-1500x1000-1.jpg",
+
+  "HyperX Alloy Origins":
+    "https://row.hyperx.com/cdn/shop/files/hyperx_alloy_origins_tw_1_top_down.jpg?v=1734473781"
+};
+
+/* =====================================================
+   PRODUCTOS
+   ===================================================== */
 
 const productos = [
   // PROCESADORES INTEL
@@ -84,6 +241,10 @@ const productos = [
   {n:"Logitech G Pro X",b:"Logitech",c:"Periféricos",d:"Auriculares gaming",i:"logitech-g-pro-x.jpg"}
 ];
 
+/* =====================================================
+   ESTADO
+   ===================================================== */
+
 let categoriaActual = "Todos";
 let marcaActual = "Todas";
 let ordenActual = "recomendado";
@@ -104,6 +265,10 @@ const normalizar = texto =>
 const carpetaEmpresa = marca =>
   normalizar(marca).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+/* =====================================================
+   INICIALIZACIÓN
+   ===================================================== */
+
 function iniciarCatalogo() {
   const contenedor = $("products");
   const categoriasBox = $("categories");
@@ -111,9 +276,14 @@ function iniciarCatalogo() {
   const botonBusqueda = $("searchButton");
   const total = $("total");
 
-  if (!contenedor || !categoriasBox || !busqueda || !total) return;
+  if (!contenedor || !categoriasBox || !busqueda || !total) {
+    console.error("Nextcomputación: faltan elementos HTML del catálogo.");
+    return;
+  }
 
+  // Categorías
   categoriasBox.innerHTML = "";
+
   categorias.forEach(categoria => {
     const boton = document.createElement("button");
     boton.type = "button";
@@ -123,7 +293,9 @@ function iniciarCatalogo() {
     categoriasBox.appendChild(boton);
   });
 
+  // Barra de filtros
   let filtros = $("catalogFilters");
+
   if (!filtros) {
     filtros = document.createElement("div");
     filtros.id = "catalogFilters";
@@ -131,15 +303,20 @@ function iniciarCatalogo() {
 
     const marcasSelect = document.createElement("select");
     marcasSelect.id = "brandFilter";
+    marcasSelect.setAttribute("aria-label", "Filtrar por marca");
+
     marcas.forEach(marca => {
       const opcion = document.createElement("option");
       opcion.value = marca;
-      opcion.textContent = marca === "Todas" ? "Todas las marcas" : marca;
+      opcion.textContent =
+        marca === "Todas" ? "Todas las marcas" : marca;
       marcasSelect.appendChild(opcion);
     });
 
     const ordenSelect = document.createElement("select");
     ordenSelect.id = "sortFilter";
+    ordenSelect.setAttribute("aria-label", "Ordenar productos");
+
     [
       ["recomendado", "Orden recomendado"],
       ["az", "Nombre: A a Z"],
@@ -165,29 +342,81 @@ function iniciarCatalogo() {
   const ordenSelect = $("sortFilter");
   const limpiarBtn = $("clearCatalog");
 
+  if (!marcaSelect || !ordenSelect || !limpiarBtn) {
+    console.error("Nextcomputación: no se pudieron crear los filtros.");
+    return;
+  }
+
+  /* ===================================================
+     FILTRADO Y BÚSQUEDA
+     =================================================== */
+
   function obtenerProductos() {
     const consulta = normalizar(busqueda.value);
+
     let resultado = productos.filter(producto => {
-      const coincideCategoria = categoriaActual === "Todos" || producto.c === categoriaActual;
-      const coincideMarca = marcaActual === "Todas" || producto.b === marcaActual;
-      const textoProducto = normalizar([producto.n, producto.b, producto.c, producto.d].join(" "));
-      const coincideTexto = !consulta || textoProducto.includes(consulta);
+      const coincideCategoria =
+        categoriaActual === "Todos" ||
+        producto.c === categoriaActual;
+
+      const coincideMarca =
+        marcaActual === "Todas" ||
+        producto.b === marcaActual;
+
+      const textoProducto = normalizar([
+        producto.n,
+        producto.b,
+        producto.c,
+        producto.d
+      ].join(" "));
+
+      const coincideTexto =
+        !consulta || textoProducto.includes(consulta);
+
       return coincideCategoria && coincideMarca && coincideTexto;
     });
 
-    if (ordenActual === "az") resultado.sort((a, b) => a.n.localeCompare(b.n));
-    else if (ordenActual === "za") resultado.sort((a, b) => b.n.localeCompare(a.n));
-    else if (ordenActual === "marca") resultado.sort((a, b) => a.b.localeCompare(b.b) || a.n.localeCompare(b.n));
+    if (ordenActual === "az") {
+      resultado.sort((a, b) => a.n.localeCompare(b.n));
+    } else if (ordenActual === "za") {
+      resultado.sort((a, b) => b.n.localeCompare(a.n));
+    } else if (ordenActual === "marca") {
+      resultado.sort((a, b) =>
+        a.b.localeCompare(b.b) || a.n.localeCompare(b.n)
+      );
+    }
 
     return resultado;
   }
 
-  function obtenerRutaImagen(producto) {
-    return `${BASE_IMAGENES}${carpetaEmpresa(producto.b)}/${producto.i}`;
+  /* ===================================================
+     CARGA DE IMÁGENES (CON PARCHE DE RESPALDO)
+     =================================================== */
+
+  function obtenerCandidatosImagen(producto) {
+    const empresa = carpetaEmpresa(producto.b);
+    const baseSinExt = producto.i.replace(/\.(jpg|jpeg|png|webp)$/i, "");
+    const candidatos = [
+      `${BASE_IMAGENES}${empresa}/${producto.i}`,
+      `${BASE_IMAGENES}${empresa}/${baseSinExt}.webp`,
+      `${BASE_IMAGENES}${empresa}/${baseSinExt}.png`,
+      `${BASE_IMAGENES}${producto.i}`
+    ];
+
+    if (IMAGENES_RESPALDO[producto.n]) {
+      candidatos.push(IMAGENES_RESPALDO[producto.n]);
+    }
+
+    return [...new Set(candidatos)];
   }
+
+  /* ===================================================
+     RENDERIZADO
+     =================================================== */
 
   function render() {
     const resultado = obtenerProductos();
+
     total.textContent = `${resultado.length} productos`;
     contenedor.innerHTML = "";
 
@@ -200,14 +429,19 @@ function iniciarCatalogo() {
     if (!resultado.length) {
       const vacio = document.createElement("div");
       vacio.className = "no-results";
+
       const titulo = document.createElement("h3");
       titulo.textContent = "No encontramos productos";
+
       const descripcion = document.createElement("p");
-      descripcion.textContent = "Probá con otro nombre, modelo o marca.";
+      descripcion.textContent =
+        "Probá con otro nombre, modelo o marca.";
+
       const boton = document.createElement("button");
       boton.type = "button";
       boton.textContent = "Mostrar todo el catálogo";
       boton.addEventListener("click", limpiarFiltros);
+
       vacio.append(titulo, descripcion, boton);
       contenedor.appendChild(vacio);
       return;
@@ -222,16 +456,28 @@ function iniciarCatalogo() {
       const imagenContenedor = document.createElement("div");
       imagenContenedor.className = "product-image";
 
+      const candidatos = obtenerCandidatosImagen(producto);
+      let indiceCandidato = 0;
+
       const imagen = document.createElement("img");
-      imagen.src = obtenerRutaImagen(producto);
+      imagen.src = candidatos[indiceCandidato];
       imagen.alt = `Empaque comercial de ${producto.n}`;
       imagen.loading = "lazy";
+
       imagen.onerror = () => {
+        indiceCandidato += 1;
+        if (indiceCandidato < candidatos.length) {
+          imagen.src = candidatos[indiceCandidato];
+          return;
+        }
+
         imagen.remove();
         imagenContenedor.classList.add("image-pending");
+
         const pendiente = document.createElement("span");
         pendiente.className = "image-placeholder";
         pendiente.textContent = "Imagen del producto pendiente";
+
         imagenContenedor.appendChild(pendiente);
       };
 
@@ -266,9 +512,16 @@ function iniciarCatalogo() {
       consultar.type = "button";
       consultar.className = "consult";
       consultar.textContent = "Consultar";
+
       consultar.addEventListener("click", () => {
-        const mensaje = `Hola, quisiera consultar precio y disponibilidad de ${producto.n}.`;
-        window.open(`https://wa.me/?text=${encodeURIComponent(mensaje)}`, "_blank", "noopener,noreferrer");
+        const mensaje =
+          `Hola, quisiera consultar precio y disponibilidad de ${producto.n}.`;
+
+        window.open(
+          `https://wa.me/?text=${encodeURIComponent(mensaje)}`,
+          "_blank",
+          "noopener,noreferrer"
+        );
       });
 
       pie.append(precio, consultar);
@@ -280,22 +533,33 @@ function iniciarCatalogo() {
     contenedor.appendChild(fragmento);
   }
 
+  /* ===================================================
+     EVENTOS
+     =================================================== */
+
   categoriasBox.addEventListener("click", evento => {
     const boton = evento.target.closest("[data-category]");
     if (!boton) return;
+
     categoriaActual = boton.dataset.category;
     render();
   });
 
   busqueda.addEventListener("input", render);
+
   busqueda.addEventListener("keydown", evento => {
     if (evento.key === "Enter") render();
   });
-  if (botonBusqueda) botonBusqueda.addEventListener("click", render);
+
+  if (botonBusqueda) {
+    botonBusqueda.addEventListener("click", render);
+  }
+
   marcaSelect.addEventListener("change", () => {
     marcaActual = marcaSelect.value;
     render();
   });
+
   ordenSelect.addEventListener("change", () => {
     ordenActual = ordenSelect.value;
     render();
@@ -305,18 +569,28 @@ function iniciarCatalogo() {
     categoriaActual = "Todos";
     marcaActual = "Todas";
     ordenActual = "recomendado";
+
     busqueda.value = "";
     marcaSelect.value = "Todas";
     ordenSelect.value = "recomendado";
+
     render();
   }
 
   limpiarBtn.addEventListener("click", limpiarFiltros);
+
+  // Mostrar todos los productos al abrir la página.
   render();
+
+  console.info(
+    `Nextcomputación: catálogo iniciado con ${productos.length} productos.`
+  );
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", iniciarCatalogo, { once: true });
+  document.addEventListener("DOMContentLoaded", iniciarCatalogo, {
+    once: true
+  });
 } else {
   iniciarCatalogo();
 }
