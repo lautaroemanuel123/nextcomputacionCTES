@@ -1,21 +1,41 @@
 
-
 "use strict";
 
 /* =====================================================
    NEXTCOMPUTACIÓN — CATÁLOGO
    ===================================================== */
 
-/*
-  Las fotografías se cargan desde:
-  static/img/productos/
+const BASE_IMAGENES = "static/img/productos/";
 
-  Cada producto tiene una ruta individual.
-  No se utilizan imágenes generadas ni se inventan
-  fotografías de empaques.
+/*
+  Imágenes individuales de empaques comerciales.
+  Las imágenes externas tienen prioridad sobre las rutas locales.
+  No se sustituyen por fotografías genéricas.
 */
 
-const BASE_IMAGENES = "static/img/productos/";
+const IMAGENES_REALES = {
+  "Intel Core i9-14900K":
+    "https://shop.villman.com/cdn/shop/files/S1_4104061b-e400-4b02-a1f4-4cddb8193353_1024x.jpg?v=1715135810",
+
+  "Intel Core i7-14700K":
+    "https://i.ebayimg.com/images/g/58EAAOSwheRn5Z9i/s-l1200.jpg",
+
+  "Intel Core i5-14600K":
+    "https://pegasus.hk/cdn-cgi/imagedelivery/gTpMHUmncPYPe7GoYL67Ag/2986a4cd-c2ef-4fff-506d-747e75d97200/public",
+
+  "AMD Ryzen 9 9950X":
+    "https://techwalker.co.in/uploads/product-imgs/pic/18128906451724160227.png",
+
+  "AMD Ryzen 7 7800X3D":
+    "https://i.ebayimg.com/images/g/tOsAAeSwlnto7pKE/s-l1200.jpg",
+
+  "GeForce RTX 5090":
+    "https://media.rueducommerce.fr/ld/products/00/06/20/52/LD0006205238.jpg"
+};
+
+/* =====================================================
+   PRODUCTOS
+   ===================================================== */
 
 const productos = [
   // PROCESADORES INTEL
@@ -100,7 +120,7 @@ const productos = [
 ];
 
 /* =====================================================
-   ESTADO DEL CATÁLOGO
+   ESTADO
    ===================================================== */
 
 let categoriaActual = "Todos";
@@ -148,7 +168,7 @@ function iniciarCatalogo() {
     categoriasBox.appendChild(boton);
   });
 
-  // Barra de filtros: se integra sin exigir cambios en el HTML.
+  // Barra de filtros
   let filtros = $("catalogFilters");
 
   if (!filtros) {
@@ -163,7 +183,8 @@ function iniciarCatalogo() {
     marcas.forEach(marca => {
       const opcion = document.createElement("option");
       opcion.value = marca;
-      opcion.textContent = marca === "Todas" ? "Todas las marcas" : marca;
+      opcion.textContent =
+        marca === "Todas" ? "Todas las marcas" : marca;
       marcasSelect.appendChild(opcion);
     });
 
@@ -196,6 +217,11 @@ function iniciarCatalogo() {
   const ordenSelect = $("sortFilter");
   const limpiarBtn = $("clearCatalog");
 
+  if (!marcaSelect || !ordenSelect || !limpiarBtn) {
+    console.error("Nextcomputación: no se pudieron crear los filtros.");
+    return;
+  }
+
   /* ===================================================
      FILTRADO Y BÚSQUEDA
      =================================================== */
@@ -219,8 +245,8 @@ function iniciarCatalogo() {
         producto.d
       ].join(" "));
 
-      const coincideTexto = !consulta ||
-        textoProducto.includes(consulta);
+      const coincideTexto =
+        !consulta || textoProducto.includes(consulta);
 
       return coincideCategoria && coincideMarca && coincideTexto;
     });
@@ -236,6 +262,20 @@ function iniciarCatalogo() {
     }
 
     return resultado;
+  }
+
+  /* ===================================================
+     CARGA DE IMÁGENES
+     =================================================== */
+
+  function obtenerRutaImagen(producto) {
+    // Primero intenta utilizar una imagen individual disponible.
+    if (IMAGENES_REALES[producto.n]) {
+      return IMAGENES_REALES[producto.n];
+    }
+
+    // Para los demás productos utiliza su archivo local individual.
+    return BASE_IMAGENES + producto.i;
   }
 
   /* ===================================================
@@ -257,11 +297,20 @@ function iniciarCatalogo() {
     if (!resultado.length) {
       const vacio = document.createElement("div");
       vacio.className = "no-results";
-      vacio.innerHTML = `
-        <h3>No encontramos productos</h3>
-        <p>Probá con otro nombre, modelo o marca.</p>
-        <button type="button" id="clearEmptySearch">Mostrar todo el catálogo</button>
-      `;
+
+      const titulo = document.createElement("h3");
+      titulo.textContent = "No encontramos productos";
+
+      const descripcion = document.createElement("p");
+      descripcion.textContent =
+        "Probá con otro nombre, modelo o marca.";
+
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.textContent = "Mostrar todo el catálogo";
+      boton.addEventListener("click", limpiarFiltros);
+
+      vacio.append(titulo, descripcion, boton);
       contenedor.appendChild(vacio);
       return;
     }
@@ -276,7 +325,7 @@ function iniciarCatalogo() {
       imagenContenedor.className = "product-image";
 
       const imagen = document.createElement("img");
-      imagen.src = BASE_IMAGENES + producto.i;
+      imagen.src = obtenerRutaImagen(producto);
       imagen.alt = `Empaque comercial de ${producto.n}`;
       imagen.loading = "lazy";
 
@@ -287,6 +336,7 @@ function iniciarCatalogo() {
         const pendiente = document.createElement("span");
         pendiente.className = "image-placeholder";
         pendiente.textContent = "Imagen del producto pendiente";
+
         imagenContenedor.appendChild(pendiente);
       };
 
@@ -325,6 +375,7 @@ function iniciarCatalogo() {
       consultar.addEventListener("click", () => {
         const mensaje =
           `Hola, quisiera consultar precio y disponibilidad de ${producto.n}.`;
+
         window.open(
           `https://wa.me/?text=${encodeURIComponent(mensaje)}`,
           "_blank",
@@ -353,10 +404,8 @@ function iniciarCatalogo() {
     render();
   });
 
-  // Busca mientras el cliente escribe.
   busqueda.addEventListener("input", render);
 
-  // También permite buscar al pulsar Enter.
   busqueda.addEventListener("keydown", evento => {
     if (evento.key === "Enter") render();
   });
@@ -389,13 +438,7 @@ function iniciarCatalogo() {
 
   limpiarBtn.addEventListener("click", limpiarFiltros);
 
-  contenedor.addEventListener("click", evento => {
-    if (evento.target.id === "clearEmptySearch") {
-      limpiarFiltros();
-    }
-  });
-
-  // Mostrar todos los componentes al abrir la página.
+  // Mostrar todos los productos al abrir la página.
   render();
 
   console.info(
@@ -404,7 +447,9 @@ function iniciarCatalogo() {
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", iniciarCatalogo, {once:true});
+  document.addEventListener("DOMContentLoaded", iniciarCatalogo, {
+    once: true
+  });
 } else {
   iniciarCatalogo();
 }
