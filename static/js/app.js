@@ -1,4 +1,3 @@
-
 "use strict";
 
 /* =====================================================
@@ -23,14 +22,44 @@ const IMAGENES_REALES = {
   "Intel Core i5-14600K":
     "https://pegasus.hk/cdn-cgi/imagedelivery/gTpMHUmncPYPe7GoYL67Ag/2986a4cd-c2ef-4fff-506d-747e75d97200/public",
 
+  "Intel Core i3-12100F":
+    "https://cdn.crosshairgaming.com.ar/07-09-2026-11-09-08_23-01-2025-04-01-13_micro-intel-core-i3-12100f-svideo-ccooler-s1700-0.webp",
+
   "AMD Ryzen 9 9950X":
     "https://techwalker.co.in/uploads/product-imgs/pic/18128906451724160227.png",
+
+  "AMD Ryzen 9 7900X":
+    "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-9-7900x.jpg",
 
   "AMD Ryzen 7 7800X3D":
     "https://i.ebayimg.com/images/g/tOsAAeSwlnto7pKE/s-l1200.jpg",
 
+  "AMD Ryzen 5 7600":
+    "https://manuals.plus/asin/B0BMQJWBDM.jpg",
+
+  "AMD Ryzen 5 5600":
+    "https://http2.mlstatic.com/D_NQ_NP_704915-MLA99508825210_112025-O.webp",
+
   "GeForce RTX 5090":
-    "https://media.rueducommerce.fr/ld/products/00/06/20/52/LD0006205238.jpg"
+    "https://media.rueducommerce.fr/ld/products/00/06/20/52/LD0006205238.jpg",
+
+  "GeForce RTX 5080":
+    "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc4/Nvidia-GeForce-RTX-5080-retail-packaging-has-leaked-online.jpeg",
+
+  "GeForce RTX 4060":
+    "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:312,cw:2000,ch:1125,q:80/qgbTiZcbPQQst6ZjZ2DaM5.jpg",
+
+  "Radeon RX 9070 XT":
+    "https://cdn.videocardz.com/1/2025/02/RX9070XT-GIGABYTE-1.jpg",
+
+  "Radeon RX 9060 XT":
+    "https://cdn.black.com.ar/06-10-2026-09-16-01_2b923a4a1450151a6afbb58323fa0b40_sinmarca_xhan6jqf_cdn.webp",
+
+  "Radeon RX 7800 XT":
+    "https://lanoc.org/images/reviews/2023/amd_radeon_rx_7800_xt/title.jpg",
+
+  "Radeon RX 6600":
+    "https://app.contabilium.com/files/explorer/48428/Productos-Servicios/concepto-16102389.jpg"
 };
 
 /* =====================================================
@@ -269,12 +298,10 @@ function iniciarCatalogo() {
      =================================================== */
 
   function obtenerRutaImagen(producto) {
-    // Primero intenta utilizar una imagen individual disponible.
     if (IMAGENES_REALES[producto.n]) {
       return IMAGENES_REALES[producto.n];
     }
 
-    // Para los demás productos utiliza su archivo local individual.
     return BASE_IMAGENES + producto.i;
   }
 
