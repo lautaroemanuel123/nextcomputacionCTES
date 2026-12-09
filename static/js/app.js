@@ -124,6 +124,9 @@ const IMAGENES_RESPALDO = {
   "Corsair RM850e":
     "https://http2.mlstatic.com/D_NQ_NP_733364-CBT119561160857_102026-O.webp",
 
+  "EVGA 600 BR":
+    "https://image.citycenter.jo/cache/catalog/2019/11219/600BR-1200x1200.jpg",
+
   "MSI MAG A650BN":
     "https://http2.mlstatic.com/D_NQ_NP_688006-CBT119017510064_112026-O.webp",
 
